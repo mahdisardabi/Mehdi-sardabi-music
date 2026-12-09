@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="وب‌سایت رسمی مهدی سردابی؛ آثار موسیقی، آهنگ‌ها و تازه‌ترین فعالیت‌ها.">
+  <title>مهدی سردابی | وب‌سایت رسمی</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      background:#101010;color:#f5f0e7;
+      font-family:Tahoma,Arial,sans-serif;line-height:1.9
+    }
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1100px,90%);margin:auto}
+    header{
+      border-bottom:1px solid #373126;
+      background:#101010;position:sticky;top:0;z-index:10
+    }
+    nav{
+      min-height:75px;display:flex;align-items:center;
+      justify-content:space-between;gap:20px;flex-wrap:wrap
+    }
+    .logo{font-size:21px;font-weight:bold;color:#d5b36a}
+    .menu{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}
+    .menu a:hover{color:#d5b36a}
+    .hero{
+      min-height:570px;display:flex;align-items:center;
+      text-align:center;justify-content:center;
+      background:radial-gradient(ellipse at center,#292319 0%,#101010 68%);
+      padding:80px 15px
+    }
+    .hero h1{font-size:clamp(38px,7vw,68px);color:#e3c47e}
+    .hero p{font-size:18px;color:#c9c1b3;margin:18px auto 30px}
+    .button{
+      display:inline-block;border:1px solid #c9a75e;
+      color:#e3c47e;padding:10px 27px;border-radius:4px;
+      margin:5px;transition:.2s
+    }
+    .button:hover{background:#c9a75e;color:#111}
+    section{padding:85px 0}
+    .section-title{
+      text-align:center;font-size:30px;color:#e3c47e;
+      margin-bottom:35px
+    }
+    .about{
+      max-width:760px;margin:auto;text-align:center;
+      color:#c8c1b6;font-size:16px
+    }
+    .music-grid,.gallery-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:22px
+    }
+    .card{
+      background:#1b1a17;border:1px solid #393329;
+      border-radius:9px;overflow:hidden;text-align:center;
+      padding:22px
+    }
+    .cover{
+      aspect-ratio:1/1;background:linear-gradient(135deg,#342d20,#171613);
+      display:flex;align-items:center;justify-content:center;
+      color:#d9bd7c;font-size:22px;margin-bottom:16px;
+      border-radius:5px
+    }
+    .card h3{color:#e3c47e;margin-bottom:8px}
+    .card p{color:#aaa;font-size:13px}
+    .gallery-placeholder{
+      aspect-ratio:4/3;background:#211f1a;
+      border:1px solid #393329;border-radius:7px;
+      display:flex;align-items:center;justify-content:center;
+      color:#a99b7d
+    }
+    .contact{text-align:center;color:#c8c1b6}
+    footer{
+      border-top:1px solid #393329;text-align:center;
+      padding:25px;color:#8e877a;font-size:13px
+    }
+    @media(max-width:700px){
+      .music-grid,.gallery-grid{grid-template-columns:1fr}
+      .menu{gap:12px;justify-content:center}
+      nav{justify-content:center;padding:15px 0}
+      section{padding:60px 0}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <div class="logo">مهدی سردابی</div>
+      <div class="menu">
+        <a href="#home">خانه</a>
+        <a href="#about">درباره من</a>
+        <a href="#music">موسیقی</a>
+        <a href="#gallery">گالری</a>
+        <a href="#contact">ارتباط</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <h1>مهدی سردابی</h1>
+        <p>وب‌سایت رسمی | موسیقی، احساس و روایت</p>
+        <a class="button" href="#music">شنیدن آثار</a>
+        <a class="button" href="#about">درباره من</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">درباره من</h2>
+        <div class="about">
+          به دنیای موسیقی مهدی سردابی خوش آمدید.
+          این وب‌سایت، مرجع رسمی معرفی آثار، انتشار آهنگ‌ها
+          و دنبال کردن تازه‌ترین فعالیت‌های هنری من است.
+        </div>
+      </div>
+    </section>
+
+    <section id="music">
+      <div class="container">
+        <h2 class="section-title">آثار موسیقی</h2>
+        <div class="music-grid">
+          <div class="card">
+            <div class="cover">اثر شماره یک</div>
+            <h3>به‌زودی</h3>
+            <p>اطلاعات و فایل پخش آهنگ</p>
+          </div>
+          <div class="card">
+            <div class="cover">اثر شماره دو</div>
+            <h3>به‌زودی</h3>
+            <p>اطلاعات و فایل پخش آهنگ</p>
+          </div>
+          <div class="card">
+            <div class="cover">اثر شماره سه</div>
+            <h3>به‌زودی</h3>
+            <p>اطلاعات و فایل پخش آهنگ</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <h2 class="section-title">گالری تصاویر</h2>
+        <div class="gallery-grid">
+          <div class="gallery-placeholder">تصویر هنری</div>
+          <div class="gallery-placeholder">تصویر هنری</div>
+          <div class="gallery-placeholder">تصویر هنری</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">ارتباط با من</h2>
+        <div class="contact">
+          برای اطلاع از آثار جدید و ارتباط با من،
+          به‌زودی راه‌های ارتباطی رسمی در این بخش قرار می‌گیرند.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © تمامی حقوق این وب‌سایت متعلق به مهدی سردابی است.
+  </footer>
+</body>
+</html>
