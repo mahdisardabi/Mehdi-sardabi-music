@@ -184,5 +184,15 @@
   <footer>
     © تمامی حقوق این وب‌سایت متعلق به مهدی سردابی است.
   </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://itlmfuxdrvfjtzyvsydj.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_pgWqmJHzkWK8imLtrjnNgQ_LP77UVp6';
+
+  window.supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+</script>
 </body>
 </html>
