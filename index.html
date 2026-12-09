@@ -26,14 +26,25 @@
     .logo{font-size:21px;font-weight:bold;color:#d5b36a}
     .menu{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}
     .menu a:hover{color:#d5b36a}
+
     .hero{
       min-height:570px;display:flex;align-items:center;
-      text-align:center;justify-content:center;
+      justify-content:space-between;gap:50px;
       background:radial-gradient(ellipse at center,#292319 0%,#101010 68%);
-      padding:80px 15px
+      padding:65px max(5%,calc((100% - 1100px)/2))
+    }
+    .hero-content{flex:1;text-align:right}
+    .hero-photo{
+      flex:0 1 420px;height:470px;
+      border:1px solid #c9a75e;border-radius:12px;
+      overflow:hidden;box-shadow:0 15px 50px #000;
+    }
+    .hero-photo img{
+      width:100%;height:100%;object-fit:cover;
+      display:block;object-position:center
     }
     .hero h1{font-size:clamp(38px,7vw,68px);color:#e3c47e}
-    .hero p{font-size:18px;color:#c9c1b3;margin:18px auto 30px}
+    .hero p{font-size:18px;color:#c9c1b3;margin:18px 0 30px}
     .button{
       display:inline-block;border:1px solid #c9a75e;
       color:#e3c47e;padding:10px 27px;border-radius:4px;
@@ -77,6 +88,9 @@
       padding:25px;color:#8e877a;font-size:13px
     }
     @media(max-width:700px){
+      .hero{flex-direction:column;padding:45px 5%;gap:30px}
+      .hero-photo{flex:none;width:100%;max-width:360px;height:390px}
+      .hero-content{text-align:center}
       .music-grid,.gallery-grid{grid-template-columns:1fr}
       .menu{gap:12px;justify-content:center}
       nav{justify-content:center;padding:15px 0}
@@ -100,7 +114,10 @@
 
   <main>
     <section class="hero" id="home">
-      <div>
+      <div class="hero-photo">
+        <img src="997796278_1796820183981463.jpeg" alt="مهدی سردابی">
+      </div>
+      <div class="hero-content">
         <h1>مهدی سردابی</h1>
         <p>وب‌سایت رسمی | موسیقی، احساس و روایت</p>
         <a class="button" href="#music">شنیدن آثار</a>
