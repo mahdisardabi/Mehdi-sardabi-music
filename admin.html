@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پنل مدیریت | مهدی سردابی</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--gold:#d4af37;--bg:#090909;--panel:#151515;--line:#303030;--muted:#aaa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#eee;font-family:Tahoma,Arial,sans-serif}
+header{padding:20px;background:#111;border-bottom:1px solid var(--gold);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:19px;color:var(--gold);margin:0}
+h2{font-size:17px;color:var(--gold)}
+main{max-width:1250px;margin:auto;padding:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px;margin-bottom:17px}
+input,select,textarea,button{font:inherit;border-radius:7px;padding:12px;width:100%;margin:6px 0}
+input,select,textarea{background:#090909;color:white;border:1px solid #444}
+textarea{min-height:180px;direction:ltr;text-align:left}
+button{background:var(--gold);color:#111;border:0;font-weight:bold;cursor:pointer}
+button.secondary{background:#292929;color:white;border:1px solid #555}
+button.danger{background:#8d2525;color:white}
+button:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.small{font-size:12px;color:var(--muted);line-height:1.8}
+.status{padding:10px;border-radius:7px;background:#222;margin:10px 0;white-space:pre-wrap}
+.hidden{display:none!important}
+.record{background:#202020;border:1px solid #393939;border-radius:8px;padding:12px;margin:8px 0;cursor:pointer;overflow-wrap:anywhere}
+.record.active{border-color:var(--gold)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{flex:1;min-width:100px}
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.top button{width:auto}
+#records{max-height:430px;overflow:auto}
+label{display:block;color:var(--gold);font-size:13px;margin-top:9px}
+a{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+<h1>مهدی سردابی | پنل مدیریت</h1>
+<button id="logout" class="secondary hidden" style="width:auto">خروج از حساب</button>
+</header>
+
+<main>
+<section id="login" class="panel">
+<h2>ورود مدیر سایت</h2>
+<p class="small">برای ورود از ایمیل و رمز عبور حساب مدیر Supabase استفاده کن.</p>
+<label>ایمیل</label>
+<input id="email" type="email" autocomplete="username" placeholder="ایمیل مدیر">
+<label>رمز عبور</label>
+<input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور">
+<button id="loginBtn">ورود به پنل</button>
+<div id="loginStatus" class="status">آماده ورود</div>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="panel">
+<h2>مدیریت محتوای سایت</h2>
+<p class="small">جدول موردنظر را انتخاب کن. اطلاعات هر رکورد به شکل JSON قابل مشاهده و ویرایش است؛ بنابراین ستون‌های اضافی دیتابیس نیز حفظ می‌شوند.</p>
+<div class="grid">
+<div>
+<label>انتخاب بخش</label>
+<select id="table">
+<option value="song">آهنگ‌ها</option>
+<option value="categories">دسته‌بندی‌ها</option>
+<option value="videos">ویدئوها</option>
+<option value="gallery">گالری تصاویر</option>
+<option value="news">اخبار</option>
+<option value="news_slider">اسلایدر اخبار</option>
+<option value="comment">نظرات کاربران</option>
+<option value="contact_message">پیام‌های تماس</option>
+<option value="newsletter_subscribers">اعضای خبرنامه</option>
+<option value="site_setting">تنظیمات سایت</option>
+</select>
+</div>
+<div>
+<label>جستجو در رکوردها</label>
+<input id="search" placeholder="عبارت موردنظر">
+</div>
+</div>
+<div class="actions">
+<button id="loadBtn">نمایش اطلاعات</button>
+<button id="newBtn" class="secondary">رکورد جدید</button>
+</div>
+<div id="tableStatus" class="status">یک بخش را انتخاب کن.</div>
+</div>
+
+<div class="panel">
+<h2>فهرست اطلاعات</h2>
+<div id="records"><p class="small">هنوز اطلاعاتی بارگذاری نشده است.</p></div>
+</div>
+
+<div class="panel">
+<h2>مشاهده و ویرایش اطلاعات</h2>
+<p class="small">اطلاعات رکورد انتخاب‌شده به شکل JSON نمایش داده می‌شود. برای ویرایش، مقدار موردنظر را تغییر بده و ذخیره کن.</p>
+<textarea id="editor" spellcheck="false" placeholder='{"title":"عنوان"}'></textarea>
+<div class="actions">
+<button id="saveBtn">ذخیره تغییرات</button>
+<button id="deleteBtn" class="danger">حذف رکورد</button>
+<button id="clearBtn" class="secondary">پاک کردن ویرایشگر</button>
+</div>
+<div id="editStatus" class="status">رکوردی انتخاب نشده است.</div>
+</div>
+
+<div class="panel">
+<h2>بارگذاری فایل</h2>
+<p class="small">فایل صوتی، کاور، تصویر یا ویدئو را در فضای ذخیره‌سازی مربوط به خودش بارگذاری کن.</p>
+<label>محل ذخیره فایل</label>
+<select id="bucket">
+<option value="music">Music - آهنگ‌ها</option>
+<option value="covers">Covers - کاورها</option>
+<option value="gallery">Gallery - تصاویر</option>
+<option value="videos">Videos - ویدئوها</option>
+</select>
+<label>انتخاب فایل</label>
+<input id="file" type="file">
+<button id="uploadBtn">بارگذاری فایل</button>
+<div id="uploadStatus" class="status">فایلی انتخاب نشده است.</div>
+</div>
+</section>
+</main>
+
+<script>
+const SUPABASE_URL='https://itlmfuxdrvfjtzyvsydj.supabase.co';
+const SUPABASE_KEY='sb_publishable_pgWqmJHzkWK8imLtrjnNgQ_LP77UVp6';
+
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const $=id=>document.getElementById(id);
+const tables=[
+'song','categories','videos','gallery','news',
+'news_slider','comment','contact_message',
+'newsletter_subscribers','site_setting'
+];
+
+let selected=null;
+let currentRows=[];
+let currentTable='song';
+
+function status(id,message){
+$(id).textContent=message;
+}
+
+function showPanel(isLoggedIn){
+$('login').classList.toggle('hidden',isLoggedIn);
+$('dashboard').classList.toggle('hidden',!isLoggedIn);
+$('logout').classList.toggle('hidden',!isLoggedIn);
+}
+
+function safeText(value){
+if(value===null||value===undefined)return '';
+if(typeof value==='object')return JSON.stringify(value);
+return String(value);
+}
+
+async function verifyAdmin(user){
+const {data,error}=await db
+.from('admin_users')
+.select('user_id,role')
+.eq('user_id',user.id)
+.maybeSingle();
+
+if(error)throw new Error('بررسی دسترسی مدیر ناموفق بود: '+error.message);
+if(!data)throw new Error('این حساب در فهرست مدیران ثبت نشده است.');
+return data;
+}
+
+async function login(){
+status('loginStatus','در حال بررسی اطلاعات ورود...');
+const email=$('email').value.trim();
+const password=$('password').value;
+
+if(!email||!password){
+status('loginStatus','ایمیل و رمز عبور را وارد کن.');
+return;
+}
+
+const {data,error}=await db.auth.signInWithPassword({email,password});
+
+if(error){
+status('loginStatus','ورود ناموفق: '+error.message);
+return;
+}
+
+try{
+await verifyAdmin(data.user);
+showPanel(true);
+status('tableStatus','ورود موفق بود. بخش موردنظر را انتخاب کن.');
+await loadRecords();
+}catch(e){
+await db.auth.signOut();
+showPanel(false);
+status('loginStatus',e.message);
+}
+}
+
+async function checkSession(){
+const {data,error}=await db.auth.getSession();
+if(error||!data.session){
+showPanel(false);
+return;
+}
+
+try{
+await verifyAdmin(data.session.user);
+showPanel(true);
+await loadRecords();
+}catch(e){
+await db.auth.signOut();
+showPanel(false);
+status('loginStatus',e.message);
+}
+}
+
+async function loadRecords(){
+currentTable=$('table').value;
+selected=null;
+$('editor').value='';
+status('editStatus','رکوردی انتخاب نشده است.');
+status('tableStatus','در حال دریافت اطلاعات...');
+
+const {data,error}=await db
+.from(currentTable)
+.select('*')
+.limit(200);
+
+if(error){
+currentRows=[];
+renderRecords();
+status('tableStatus','خطا در دریافت اطلاعات: '+error.message);
+return;
+}
+
+currentRows=data||[];
+renderRecords();
+status('tableStatus','تعداد رکوردهای دریافت‌شده: '+currentRows.length);
+}
+
+function renderRecords(){
+const term=$('search').value.trim().toLowerCase();
+const container=$('records');
+container.replaceChildren();
+
+const filtered=currentRows.filter(row=>
+JSON.stringify(row).toLowerCase().includes(term)
+);
+
+if(!filtered.length){
+const p=document.createElement('p');
+p.className='small';
+p.textContent='رکوردی پیدا نشد.';
+container.appendChild(p);
+return;
+}
+
+filtered.forEach(row=>{
+const div=document.createElement('div');
+div.className='record'+(selected&&selected.id===row.id?' active':'');
+const title=row.title||row.name||row.key||row.email||row.id||'بدون عنوان';
+div.textContent=safeText(title)+' | '+safeText(row.id||'بدون شناسه');
+div.addEventListener('click',()=>{
+selected=row;
+$('editor').value=JSON.stringify(row,null,2);
+status('editStatus','رکورد انتخاب شد.');
+renderRecords();
+});
+container.appendChild(div);
+});
+}
+
+function newRecord(){
+selected=null;
+$('editor').value='{\n  \n}';
+status('editStatus','اطلاعات رکورد جدید را به شکل JSON وارد کن.');
+}
+
+async function saveRecord(){
+let object;
+try{
+object=JSON.parse($('editor').value);
+if(!object||Array.isArray(object)||typeof object!=='object'){
+throw new Error('باید یک شیء JSON وارد شود.');
+}
+}catch(e){
+status('editStatus','JSON نامعتبر است: '+e.message);
+return;
+}
+
+status('editStatus','در حال ذخیره...');
+
+let result;
+if(selected){
+const id=selected.id;
+if(!id){
+status('editStatus','این رکورد شناسه id ندارد و قابل ویرایش خودکار نیست.');
+return;
+}
+delete object.id;
+result=await db.from(currentTable).update(object).eq('id',id).select();
+}else{
+result=await db.from(currentTable).insert(object).select();
+}
+
+if(result.error){
+status('editStatus','ذخیره ناموفق: '+result.error.message);
+return;
+}
+
+status('editStatus','اطلاعات با موفقیت ذخیره شد.');
+await loadRecords();
+}
+
+async function deleteRecord(){
+if(!selected){
+status('editStatus','ابتدا یک رکورد انتخاب کن.');
+return;
+}
+if(!selected.id){
+status('editStatus','این رکورد شناسه id ندارد.');
+return;
+}
+if(!confirm('آیا از حذف این رکورد مطمئن هستی؟ این عملیات قابل بازگشت نیست.'))return;
+
+const {error}=await db.from(currentTable).delete().eq('id',selected.id);
+
+if(error){
+status('editStatus','حذف ناموفق: '+error.message);
+return;
+}
+
+status('editStatus','رکورد حذف شد.');
+await loadRecords();
+}
+
+async function uploadFile(){
+const file=$('file').files[0];
+if(!file){
+status('uploadStatus','ابتدا یک فایل انتخاب کن.');
+return;
+}
+
+const bucket=$('bucket').value;
+const cleanName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+const path=Date.now()+'_'+cleanName;
+
+status('uploadStatus','در حال بارگذاری...');
+
+const {data,error}=await db.storage
+.from(bucket)
+.upload(path,file,{upsert:false,contentType:file.type||'application/octet-stream'});
+
+if(error){
+status('uploadStatus','بارگذاری ناموفق: '+error.message);
+return;
+}
+
+const {data:publicData}=db.storage.from(bucket).getPublicUrl(data.path);
+
+status('uploadStatus',
+'بارگذاری موفق بود.\nمسیر فایل: '+data.path+
+'\nنشانی فایل: '+publicData.publicUrl);
+
+}
+
+async function logout(){
+await db.auth.signOut();
+showPanel(false);
+$('password').value='';
+status('loginStatus','از حساب خارج شدی.');
+}
+
+$('loginBtn').addEventListener('click',login);
+$('logout').addEventListener('click',logout);
+$('loadBtn').addEventListener('click',loadRecords);
+$('newBtn').addEventListener('click',newRecord);
+$('saveBtn').addEventListener('click',saveRecord);
+$('deleteBtn').addEventListener('click',deleteRecord);
+$('clearBtn').addEventListener('click',()=>{
+selected=null;
+$('editor').value='';
+status('editStatus','ویرایشگر پاک شد.');
+renderRecords();
+});
+$('uploadBtn').addEventListener('click',uploadFile);
+$('table').addEventListener('change',loadRecords);
+$('search').addEventListener('input',renderRecords);
+
+db.auth.onAuthStateChange((event,session)=>{
+if(event==='SIGNED_OUT')showPanel(false);
+});
+
+checkSession();
+</script>
+</body>
+</html>
