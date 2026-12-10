@@ -4,187 +4,495 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="وب‌سایت رسمی مهدی سردابی؛ آثار موسیقی، آهنگ‌ها و تازه‌ترین فعالیت‌ها.">
+  <meta name="description" content="وب‌سایت رسمی مهدی سردابی؛ موسیقی، آثار هنری و تازه‌ترین فعالیت‌ها.">
+  <meta name="theme-color" content="#090909">
   <title>مهدی سردابی | وب‌سایت رسمی</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
+
     html{scroll-behavior:smooth}
+
     body{
-      background:#101010;color:#f5f0e7;
-      font-family:Tahoma,Arial,sans-serif;line-height:1.9
+      background:#090909;
+      color:#eee7d9;
+      font-family:'Vazirmatn',Tahoma,sans-serif;
+      line-height:1.9;
     }
+
     a{color:inherit;text-decoration:none}
-    .container{width:min(1100px,90%);margin:auto}
+
+    :root{
+      --gold:#d8b875;
+      --gold-light:#f0d9a5;
+      --muted:#a9a092;
+      --panel:#15130f;
+      --border:rgba(216,184,117,.24);
+    }
+
+    .container{
+      width:min(1160px,90%);
+      margin:auto;
+    }
+
     header{
-      border-bottom:1px solid #373126;
-      background:#101010;position:sticky;top:0;z-index:10
+      position:absolute;
+      top:0;
+      right:0;
+      left:0;
+      z-index:20;
+      background:linear-gradient(to bottom,rgba(0,0,0,.8),transparent);
     }
+
     nav{
-      min-height:75px;display:flex;align-items:center;
-      justify-content:space-between;gap:20px;flex-wrap:wrap
+      min-height:88px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:25px;
     }
-    .logo{font-size:21px;font-weight:bold;color:#d5b36a}
-    .menu{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}
-    .menu a:hover{color:#d5b36a}
+
+    .logo{
+      font-size:23px;
+      font-weight:700;
+      color:var(--gold-light);
+      letter-spacing:-1px;
+    }
+
+    .menu{
+      display:flex;
+      align-items:center;
+      gap:30px;
+      flex-wrap:wrap;
+      font-size:13px;
+      color:#e4ddcf;
+    }
+
+    .menu a{
+      transition:.3s;
+    }
+
+    .menu a:hover{color:var(--gold)}
 
     .hero{
-      min-height:570px;display:flex;align-items:center;
-      justify-content:space-between;gap:50px;
-      background:radial-gradient(ellipse at center,#292319 0%,#101010 68%);
-      padding:65px max(5%,calc((100% - 1100px)/2))
+      min-height:760px;
+      position:relative;
+      display:flex;
+      align-items:center;
+      overflow:hidden;
+      background:
+        radial-gradient(ellipse at 75% 45%,rgba(126,91,42,.22),transparent 48%),
+        linear-gradient(115deg,#090909 15%,#17130e 65%,#080808);
+      padding:125px 0 75px;
     }
-    .hero-content{flex:1;text-align:right}
-    .hero-photo{
-      flex:0 1 420px;height:470px;
-      border:1px solid #c9a75e;border-radius:12px;
-      overflow:hidden;box-shadow:0 15px 50px #000;
+
+    .hero:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      opacity:.18;
+      background-image:
+        radial-gradient(1px 1px at 15% 20%,#fff,transparent),
+        radial-gradient(1px 1px at 80% 30%,#fff,transparent),
+        radial-gradient(2px 2px at 50% 70%,#d8b875,transparent),
+        radial-gradient(1px 1px at 90% 80%,#fff,transparent);
+      background-size:190px 190px;
+      pointer-events:none;
     }
-    .hero-photo img{
-      width:100%;height:100%;object-fit:cover;
-      display:block;object-position:center
+
+    .hero-inner{
+      position:relative;
+      z-index:2;
+      display:grid;
+      grid-template-columns:1fr 390px;
+      align-items:center;
+      gap:75px;
     }
-    .hero h1{font-size:clamp(38px,7vw,68px);color:#e3c47e}
-    .hero p{font-size:18px;color:#c9c1b3;margin:18px 0 30px}
+
+    .hero-content{text-align:center}
+
+    .eyebrow{
+      color:var(--gold);
+      font-size:12px;
+      letter-spacing:4px;
+      margin-bottom:28px;
+    }
+
+    .poem{
+      font-family:'Noto Nastaliq Urdu',serif;
+      color:var(--gold-light);
+      font-size:clamp(27px,4.2vw,48px);
+      line-height:2.35;
+      text-shadow:0 4px 25px rgba(216,184,117,.2);
+      transform:rotate(-1deg);
+      margin-bottom:25px;
+    }
+
+    .poem-line{display:block}
+
+    .poem-author{
+      color:#b5a98f;
+      font-size:13px;
+      margin:5px 0 30px;
+    }
+
+    .hero-name{
+      font-size:clamp(29px,4vw,43px);
+      font-weight:600;
+      color:#f4ead6;
+      margin-bottom:4px;
+    }
+
+    .hero-subtitle{
+      color:var(--muted);
+      font-size:14px;
+      margin-bottom:27px;
+    }
+
     .button{
-      display:inline-block;border:1px solid #c9a75e;
-      color:#e3c47e;padding:10px 27px;border-radius:4px;
-      margin:5px;transition:.2s
+      display:inline-block;
+      padding:11px 28px;
+      border:1px solid var(--gold);
+      color:var(--gold-light);
+      border-radius:3px;
+      font-size:13px;
+      margin:5px;
+      transition:.3s;
     }
-    .button:hover{background:#c9a75e;color:#111}
-    section{padding:85px 0}
+
+    .button:hover{
+      background:var(--gold);
+      color:#100e0a;
+    }
+
+    .hero-photo{
+      height:490px;
+      border:1px solid rgba(216,184,117,.55);
+      padding:8px;
+      border-radius:190px 190px 8px 8px;
+      background:rgba(216,184,117,.06);
+      box-shadow:0 20px 70px #000;
+    }
+
+    .hero-photo img{
+      display:block;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center;
+      border-radius:180px 180px 5px 5px;
+    }
+
+    .divider{
+      width:100px;
+      height:1px;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent);
+      margin:0 auto;
+    }
+
+    section{padding:95px 0}
+
+    .section-heading{
+      text-align:center;
+      margin-bottom:48px;
+    }
+
+    .section-heading span{
+      color:var(--gold);
+      font-size:11px;
+      letter-spacing:3px;
+    }
+
     .section-title{
-      text-align:center;font-size:30px;color:#e3c47e;
-      margin-bottom:35px
+      color:var(--gold-light);
+      font-size:30px;
+      font-weight:500;
+      margin-top:8px;
     }
+
     .about{
-      max-width:760px;margin:auto;text-align:center;
-      color:#c8c1b6;font-size:16px
+      max-width:760px;
+      margin:auto;
+      text-align:center;
+      color:#bcb4a7;
+      font-size:15px;
+      line-height:2.5;
     }
+
+    .music-section{
+      background:linear-gradient(180deg,#0b0b0b,#15120e,#0b0b0b);
+    }
+
     .music-grid,.gallery-grid{
-      display:grid;grid-template-columns:repeat(3,1fr);gap:22px
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:25px;
     }
+
     .card{
-      background:#1b1a17;border:1px solid #393329;
-      border-radius:9px;overflow:hidden;text-align:center;
-      padding:22px
+      background:linear-gradient(145deg,#1b1812,#100f0d);
+      border:1px solid var(--border);
+      padding:18px;
+      text-align:center;
+      transition:.35s;
     }
+
+    .card:hover{
+      transform:translateY(-7px);
+      border-color:var(--gold);
+      box-shadow:0 15px 40px rgba(0,0,0,.35);
+    }
+
     .cover{
-      aspect-ratio:1/1;background:linear-gradient(135deg,#342d20,#171613);
-      display:flex;align-items:center;justify-content:center;
-      color:#d9bd7c;font-size:22px;margin-bottom:16px;
-      border-radius:5px
+      aspect-ratio:1/1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:
+        radial-gradient(circle,#49391e,#19150f 65%,#0d0c0a);
+      color:var(--gold);
+      font-family:'Noto Nastaliq Urdu',serif;
+      font-size:26px;
+      margin-bottom:18px;
     }
-    .card h3{color:#e3c47e;margin-bottom:8px}
-    .card p{color:#aaa;font-size:13px}
+
+    .card h3{
+      color:var(--gold-light);
+      font-size:17px;
+      margin-bottom:7px;
+    }
+
+    .card p{
+      color:#999084;
+      font-size:12px;
+    }
+
     .gallery-placeholder{
-      aspect-ratio:4/3;background:#211f1a;
-      border:1px solid #393329;border-radius:7px;
-      display:flex;align-items:center;justify-content:center;
-      color:#a99b7d
+      aspect-ratio:4/3;
+      background:linear-gradient(140deg,#282117,#100e0b);
+      border:1px solid var(--border);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#bba16c;
+      font-size:14px;
+      transition:.3s;
     }
-    .contact{text-align:center;color:#c8c1b6}
+
+    .gallery-placeholder:hover{
+      border-color:var(--gold);
+      transform:scale(1.02);
+    }
+
+    .contact{
+      text-align:center;
+      color:#bcb4a7;
+      font-size:14px;
+      line-height:2.5;
+    }
+
     footer{
-      border-top:1px solid #393329;text-align:center;
-      padding:25px;color:#8e877a;font-size:13px
+      border-top:1px solid var(--border);
+      text-align:center;
+      padding:30px 15px;
+      color:#898174;
+      font-size:12px;
+      background:#080808;
     }
-    @media(max-width:700px){
-      .hero{flex-direction:column;padding:45px 5%;gap:30px}
-      .hero-photo{flex:none;width:100%;max-width:360px;height:390px}
-      .hero-content{text-align:center}
-      .music-grid,.gallery-grid{grid-template-columns:1fr}
-      .menu{gap:12px;justify-content:center}
-      nav{justify-content:center;padding:15px 0}
-      section{padding:60px 0}
+
+    footer strong{color:var(--gold)}
+
+    @media(max-width:800px){
+      nav{
+        flex-direction:column;
+        justify-content:center;
+        padding:15px 0;
+        gap:10px;
+      }
+
+      .menu{
+        justify-content:center;
+        gap:16px;
+        font-size:12px;
+      }
+
+      .hero{
+        min-height:auto;
+        padding:145px 0 65px;
+      }
+
+      .hero-inner{
+        grid-template-columns:1fr;
+        gap:40px;
+      }
+
+      .hero-photo{
+        grid-row:1;
+        width:100%;
+        max-width:320px;
+        height:390px;
+        margin:auto;
+      }
+
+      .hero-content{grid-row:2}
+
+      .poem{
+        font-size:clamp(24px,6vw,35px);
+      }
+
+      .music-grid,.gallery-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:14px;
+      }
+
+      section{padding:65px 0}
+    }
+
+    @media(max-width:430px){
+      .music-grid,.gallery-grid{
+        grid-template-columns:1fr;
+      }
+
+      .hero-photo{
+        max-width:280px;
+        height:350px;
+      }
+
+      .section-title{font-size:25px}
     }
   </style>
 </head>
-<body>
-  <header>
-    <nav class="container">
-      <div class="logo">مهدی سردابی</div>
-      <div class="menu">
-        <a href="#home">خانه</a>
-        <a href="#about">درباره من</a>
-        <a href="#music">موسیقی</a>
-        <a href="#gallery">گالری</a>
-        <a href="#contact">ارتباط</a>
-      </div>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-photo">
-        <img src="997796278_1796820183981463.jpeg" alt="مهدی سردابی">
-      </div>
+<body>
+
+<header>
+  <nav class="container">
+    <div class="logo">مهدی سردابی</div>
+    <div class="menu">
+      <a href="#home">خانه</a>
+      <a href="#about">درباره من</a>
+      <a href="#music">موسیقی</a>
+      <a href="#gallery">گالری</a>
+      <a href="#contact">ارتباط</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+
       <div class="hero-content">
-        <h1>مهدی سردابی</h1>
-        <p>وب‌سایت رسمی | موسیقی، احساس و روایت</p>
+        <div class="eyebrow">OFFICIAL MUSIC WEBSITE</div>
+
+        <div class="poem">
+          <span class="poem-line">چو رسی به طور سینا، ارنی بگو و بگذر</span>
+          <span class="poem-line">تو جواب دوست بشنو، نه جواب لن ترانی</span>
+        </div>
+
+        <div class="poem-author">شعری با حال‌وهوای عرفانی و عاشقانه</div>
+
+        <div class="divider"></div>
+
+        <h1 class="hero-name">مهدی سردابی</h1>
+        <p class="hero-subtitle">موسیقی، احساس و روایت</p>
+
         <a class="button" href="#music">شنیدن آثار</a>
         <a class="button" href="#about">درباره من</a>
       </div>
-    </section>
 
-    <section id="about">
-      <div class="container">
+      <div class="hero-photo">
+        <img src="997796278_1796820183981463.jpeg" alt="مهدی سردابی">
+      </div>
+
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-heading">
+        <span>ABOUT THE ARTIST</span>
         <h2 class="section-title">درباره من</h2>
-        <div class="about">
-          به دنیای موسیقی مهدی سردابی خوش آمدید.
-          این وب‌سایت، مرجع رسمی معرفی آثار، انتشار آهنگ‌ها
-          و دنبال کردن تازه‌ترین فعالیت‌های هنری من است.
-        </div>
       </div>
-    </section>
 
-    <section id="music">
-      <div class="container">
+      <div class="about">
+        به دنیای موسیقی مهدی سردابی خوش آمدید.
+        اینجا خانه‌ای برای آثار موسیقی، احساسات و روایت‌های هنری است؛
+        جایی برای شنیدن، دیدن و همراه شدن با دنیای موسیقی.
+      </div>
+    </div>
+  </section>
+
+  <section class="music-section" id="music">
+    <div class="container">
+      <div class="section-heading">
+        <span>MUSIC COLLECTION</span>
         <h2 class="section-title">آثار موسیقی</h2>
-        <div class="music-grid">
-          <div class="card">
-            <div class="cover">اثر شماره یک</div>
-            <h3>به‌زودی</h3>
-            <p>اطلاعات و فایل پخش آهنگ</p>
-          </div>
-          <div class="card">
-            <div class="cover">اثر شماره دو</div>
-            <h3>به‌زودی</h3>
-            <p>اطلاعات و فایل پخش آهنگ</p>
-          </div>
-          <div class="card">
-            <div class="cover">اثر شماره سه</div>
-            <h3>به‌زودی</h3>
-            <p>اطلاعات و فایل پخش آهنگ</p>
-          </div>
+      </div>
+
+      <div class="music-grid">
+        <div class="card">
+          <div class="cover">موسیقی</div>
+          <h3>به‌زودی</h3>
+          <p>آثار منتشرشده</p>
+        </div>
+
+        <div class="card">
+          <div class="cover">آواز</div>
+          <h3>به‌زودی</h3>
+          <p>جدیدترین آهنگ‌ها</p>
+        </div>
+
+        <div class="card">
+          <div class="cover">احساس</div>
+          <h3>به‌زودی</h3>
+          <p>مجموعه آثار هنری</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="gallery">
-      <div class="container">
+  <section id="gallery">
+    <div class="container">
+      <div class="section-heading">
+        <span>PHOTO & VIDEO</span>
         <h2 class="section-title">گالری تصاویر</h2>
-        <div class="gallery-grid">
-          <div class="gallery-placeholder">تصویر هنری</div>
-          <div class="gallery-placeholder">تصویر هنری</div>
-          <div class="gallery-placeholder">تصویر هنری</div>
-        </div>
       </div>
-    </section>
 
-    <section id="contact">
-      <div class="container">
+      <div class="gallery-grid">
+        <div class="gallery-placeholder">تصاویر هنری</div>
+        <div class="gallery-placeholder">لحظه‌ها</div>
+        <div class="gallery-placeholder">پشت صحنه</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-heading">
+        <span>GET IN TOUCH</span>
         <h2 class="section-title">ارتباط با من</h2>
-        <div class="contact">
-          برای اطلاع از آثار جدید و ارتباط با من،
-          به‌زودی راه‌های ارتباطی رسمی در این بخش قرار می‌گیرند.
-        </div>
       </div>
-    </section>
-  </main>
 
-  <footer>
-    © تمامی حقوق این وب‌سایت متعلق به مهدی سردابی است.
-  </footer>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+      <div class="contact">
+        برای ارتباط، همکاری هنری و دنبال کردن تازه‌ترین آثار،
+        از راه‌های ارتباطی رسمی استفاده کنید.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © تمامی حقوق این وب‌سایت متعلق به <strong>مهدی سردابی</strong> است.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const SUPABASE_URL = 'https://itlmfuxdrvfjtzyvsydj.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_pgWqmJHzkWK8imLtrjnNgQ_LP77UVp6';
@@ -194,5 +502,6 @@
     SUPABASE_PUBLISHABLE_KEY
   );
 </script>
+
 </body>
 </html>
