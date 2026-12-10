@@ -17,24 +17,28 @@ main{max-width:1250px;margin:auto;padding:18px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px;margin-bottom:17px}
 input,select,textarea,button{font:inherit;border-radius:7px;padding:12px;width:100%;margin:6px 0}
 input,select,textarea{background:#090909;color:white;border:1px solid #444}
-textarea{min-height:180px;direction:ltr;text-align:left}
+textarea{min-height:110px}
+textarea.ltr{direction:ltr;text-align:left}
 button{background:var(--gold);color:#111;border:0;font-weight:bold;cursor:pointer}
 button.secondary{background:#292929;color:white;border:1px solid #555}
 button.danger{background:#8d2525;color:white}
-button:disabled{opacity:.5}
+button:disabled{opacity:.5;cursor:not-allowed}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .small{font-size:12px;color:var(--muted);line-height:1.8}
-.status{padding:10px;border-radius:7px;background:#222;margin:10px 0;white-space:pre-wrap}
+.status{padding:10px;border-radius:7px;background:#222;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .hidden{display:none!important}
 .record{background:#202020;border:1px solid #393939;border-radius:8px;padding:12px;margin:8px 0;cursor:pointer;overflow-wrap:anywhere}
 .record.active{border-color:var(--gold)}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .actions button{flex:1;min-width:100px}
-.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.top button{width:auto}
 #records{max-height:430px;overflow:auto}
 label{display:block;color:var(--gold);font-size:13px;margin-top:9px}
 a{color:var(--gold)}
+input[type=checkbox]{width:auto;accent-color:var(--gold)}
+.checkline{display:flex;align-items:center;gap:10px;margin:12px 0}
+.checkline label{margin:0}
+.preview{max-width:180px;max-height:180px;object-fit:contain;display:block;margin:8px 0;border-radius:8px}
+.section-note{border-right:3px solid var(--gold);padding:8px 12px;background:#202020}
 </style>
 </head>
 <body>
@@ -58,7 +62,7 @@ a{color:var(--gold)}
 <section id="dashboard" class="hidden">
 <div class="panel">
 <h2>مدیریت محتوای سایت</h2>
-<p class="small">جدول موردنظر را انتخاب کن. اطلاعات هر رکورد به شکل JSON قابل مشاهده و ویرایش است؛ بنابراین ستون‌های اضافی دیتابیس نیز حفظ می‌شوند.</p>
+<p class="small">بخش موردنظر را انتخاب کن. مدیریت آهنگ‌ها دارای فرم اختصاصی است و سایر بخش‌ها با ویرایشگر اطلاعات قبلی مدیریت می‌شوند.</p>
 <div class="grid">
 <div>
 <label>انتخاب بخش</label>
@@ -92,21 +96,98 @@ a{color:var(--gold)}
 <div id="records"><p class="small">هنوز اطلاعاتی بارگذاری نشده است.</p></div>
 </div>
 
-<div class="panel">
+<section id="songPanel" class="panel hidden">
+<h2>مدیریت آهنگ</h2>
+<p class="small section-note">اطلاعات آهنگ را وارد کن. فایل صوتی و کاور در فضای ذخیره‌سازی بارگذاری می‌شوند و مسیر آن‌ها همراه اطلاعات آهنگ ذخیره خواهد شد.</p>
+
+<div class="grid">
+<div>
+<label>عنوان آهنگ *</label>
+<input id="songTitle" placeholder="عنوان آهنگ">
+</div>
+<div>
+<label>شناسه یا Slug آهنگ *</label>
+<input id="songSlug" placeholder="مثلاً ahang-jadid">
+</div>
+<div>
+<label>دسته‌بندی</label>
+<select id="songCategory">
+<option value="">بدون دسته‌بندی</option>
+</select>
+</div>
+<div>
+<label>تاریخ انتشار</label>
+<input id="songReleaseDate" type="date">
+</div>
+<div>
+<label>مدت آهنگ (ثانیه)</label>
+<input id="songDuration" type="number" min="0" placeholder="مثلاً 220">
+</div>
+<div>
+<label>اعتبارات و عوامل تولید</label>
+<input id="songCredits" placeholder="خواننده، آهنگساز، تنظیم و...">
+</div>
+</div>
+
+<label>توضیحات آهنگ</label>
+<textarea id="songDescription" placeholder="توضیحات مربوط به آهنگ"></textarea>
+
+<label>متن ترانه</label>
+<textarea id="songLyrics" placeholder="متن کامل ترانه"></textarea>
+
+<div class="grid">
+<div>
+<label>عنوان سئو</label>
+<input id="songSeoTitle" placeholder="عنوان مناسب موتورهای جستجو">
+</div>
+<div>
+<label>توضیحات سئو</label>
+<textarea id="songSeoDescription" placeholder="توضیحات سئو"></textarea>
+</div>
+</div>
+
+<div class="grid">
+<div>
+<label>فایل صوتی آهنگ</label>
+<input id="songAudioFile" type="file" accept="audio/*">
+<p class="small" id="audioCurrent">فایل صوتی جدید انتخاب نشده است.</p>
+</div>
+<div>
+<label>تصویر کاور آهنگ</label>
+<input id="songCoverFile" type="file" accept="image/*">
+<p class="small" id="coverCurrent">کاور جدید انتخاب نشده است.</p>
+<img id="coverPreview" class="preview hidden" alt="پیش‌نمایش کاور">
+</div>
+</div>
+
+<div class="checkline">
+<input id="songPublished" type="checkbox">
+<label for="songPublished">انتشار آهنگ در سایت</label>
+</div>
+
+<div class="actions">
+<button id="saveSongBtn">ذخیره آهنگ</button>
+<button id="newSongBtn" class="secondary">آهنگ جدید</button>
+<button id="deleteSongBtn" class="danger">حذف آهنگ</button>
+</div>
+<div id="songStatus" class="status">برای ثبت آهنگ جدید، اطلاعات را وارد کن.</div>
+</section>
+
+<section id="genericPanel" class="panel">
 <h2>مشاهده و ویرایش اطلاعات</h2>
 <p class="small">اطلاعات رکورد انتخاب‌شده به شکل JSON نمایش داده می‌شود. برای ویرایش، مقدار موردنظر را تغییر بده و ذخیره کن.</p>
-<textarea id="editor" spellcheck="false" placeholder='{"title":"عنوان"}'></textarea>
+<textarea id="editor" class="ltr" spellcheck="false" placeholder='{"title":"عنوان"}'></textarea>
 <div class="actions">
 <button id="saveBtn">ذخیره تغییرات</button>
 <button id="deleteBtn" class="danger">حذف رکورد</button>
 <button id="clearBtn" class="secondary">پاک کردن ویرایشگر</button>
 </div>
 <div id="editStatus" class="status">رکوردی انتخاب نشده است.</div>
-</div>
+</section>
 
 <div class="panel">
-<h2>بارگذاری فایل</h2>
-<p class="small">فایل صوتی، کاور، تصویر یا ویدئو را در فضای ذخیره‌سازی مربوط به خودش بارگذاری کن.</p>
+<h2>بارگذاری فایل عمومی</h2>
+<p class="small">برای بارگذاری مستقل فایل صوتی، کاور، تصویر یا ویدئو از این قسمت استفاده کن.</p>
 <label>محل ذخیره فایل</label>
 <select id="bucket">
 <option value="music">Music - آهنگ‌ها</option>
@@ -125,23 +206,15 @@ a{color:var(--gold)}
 <script>
 const SUPABASE_URL='https://itlmfuxdrvfjtzyvsydj.supabase.co';
 const SUPABASE_KEY='sb_publishable_pgWqmJHzkWK8imLtrjnNgQ_LP77UVp6';
-
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const $=id=>document.getElementById(id);
-const tables=[
-'songs','categories','videos','gallery','news',
-'news','comments','contact_messages',
-'newsletter_subscribers','site_settings'
-];
-
 let selected=null;
 let currentRows=[];
 let currentTable='songs';
+let categories=[];
 
-function status(id,message){
-$(id).textContent=message;
-}
+function status(id,message){$(id).textContent=message;}
 
 function showPanel(isLoggedIn){
 $('login').classList.toggle('hidden',isLoggedIn);
@@ -156,12 +229,8 @@ return String(value);
 }
 
 async function verifyAdmin(user){
-const {data,error}=await db
-.from('admin_users')
-.select('user_id,role')
-.eq('user_id',user.id)
-.maybeSingle();
-
+const {data,error}=await db.from('admin_users')
+.select('user_id,role').eq('user_id',user.id).maybeSingle();
 if(error)throw new Error('بررسی دسترسی مدیر ناموفق بود: '+error.message);
 if(!data)throw new Error('این حساب در فهرست مدیران ثبت نشده است.');
 return data;
@@ -171,23 +240,13 @@ async function login(){
 status('loginStatus','در حال بررسی اطلاعات ورود...');
 const email=$('email').value.trim();
 const password=$('password').value;
-
-if(!email||!password){
-status('loginStatus','ایمیل و رمز عبور را وارد کن.');
-return;
-}
-
+if(!email||!password){status('loginStatus','ایمیل و رمز عبور را وارد کن.');return;}
 const {data,error}=await db.auth.signInWithPassword({email,password});
-
-if(error){
-status('loginStatus','ورود ناموفق: '+error.message);
-return;
-}
-
+if(error){status('loginStatus','ورود ناموفق: '+error.message);return;}
 try{
 await verifyAdmin(data.user);
 showPanel(true);
-status('tableStatus','ورود موفق بود. بخش موردنظر را انتخاب کن.');
+status('tableStatus','ورود موفق بود.');
 await loadRecords();
 }catch(e){
 await db.auth.signOut();
@@ -198,11 +257,7 @@ status('loginStatus',e.message);
 
 async function checkSession(){
 const {data,error}=await db.auth.getSession();
-if(error||!data.session){
-showPanel(false);
-return;
-}
-
+if(error||!data.session){showPanel(false);return;}
 try{
 await verifyAdmin(data.session.user);
 showPanel(true);
@@ -214,25 +269,54 @@ status('loginStatus',e.message);
 }
 }
 
+async function loadCategories(){
+const select=$('songCategory');
+const previous=select.value;
+const {data,error}=await db.from('categories').select('id,name').order('name');
+if(error){
+status('songStatus','دریافت دسته‌بندی‌ها ناموفق بود: '+error.message);
+return;
+}
+categories=data||[];
+select.replaceChildren();
+const empty=document.createElement('option');
+empty.value='';
+empty.textContent='بدون دسته‌بندی';
+select.appendChild(empty);
+categories.forEach(category=>{
+const option=document.createElement('option');
+option.value=category.id;
+option.textContent=category.name;
+select.appendChild(option);
+});
+if(categories.some(c=>c.id===previous))select.value=previous;
+}
+
+function isSongTable(){return $('table').value==='songs';}
+
+function updatePanels(){
+const songs=isSongTable();
+$('songPanel').classList.toggle('hidden',!songs);
+$('genericPanel').classList.toggle('hidden',songs);
+}
+
 async function loadRecords(){
 currentTable=$('table').value;
 selected=null;
 $('editor').value='';
+resetSongForm();
+updatePanels();
 status('editStatus','رکوردی انتخاب نشده است.');
 status('tableStatus','در حال دریافت اطلاعات...');
+if(currentTable==='songs')await loadCategories();
 
-const {data,error}=await db
-.from(currentTable)
-.select('*')
-.limit(200);
-
+const {data,error}=await db.from(currentTable).select('*').limit(200);
 if(error){
 currentRows=[];
 renderRecords();
 status('tableStatus','خطا در دریافت اطلاعات: '+error.message);
 return;
 }
-
 currentRows=data||[];
 renderRecords();
 status('tableStatus','تعداد رکوردهای دریافت‌شده: '+currentRows.length);
@@ -242,11 +326,7 @@ function renderRecords(){
 const term=$('search').value.trim().toLowerCase();
 const container=$('records');
 container.replaceChildren();
-
-const filtered=currentRows.filter(row=>
-JSON.stringify(row).toLowerCase().includes(term)
-);
-
+const filtered=currentRows.filter(row=>JSON.stringify(row).toLowerCase().includes(term));
 if(!filtered.length){
 const p=document.createElement('p');
 p.className='small';
@@ -254,7 +334,6 @@ p.textContent='رکوردی پیدا نشد.';
 container.appendChild(p);
 return;
 }
-
 filtered.forEach(row=>{
 const div=document.createElement('div');
 div.className='record'+(selected&&selected.id===row.id?' active':'');
@@ -262,106 +341,228 @@ const title=row.title||row.name||row.key||row.email||row.id||'بدون عنوا�
 div.textContent=safeText(title)+' | '+safeText(row.id||'بدون شناسه');
 div.addEventListener('click',()=>{
 selected=row;
+if(currentTable==='songs'){
+fillSongForm(row);
+status('songStatus','آهنگ انتخاب شد. پس از ویرایش، ذخیره آهنگ را بزن.');
+}else{
 $('editor').value=JSON.stringify(row,null,2);
 status('editStatus','رکورد انتخاب شد.');
+}
 renderRecords();
 });
 container.appendChild(div);
 });
 }
 
+function resetSongForm(){
+$('songTitle').value='';
+$('songSlug').value='';
+$('songCategory').value='';
+$('songReleaseDate').value='';
+$('songDuration').value='';
+$('songCredits').value='';
+$('songDescription').value='';
+$('songLyrics').value='';
+$('songSeoTitle').value='';
+$('songSeoDescription').value='';
+$('songPublished').checked=false;
+$('songAudioFile').value='';
+$('songCoverFile').value='';
+$('audioCurrent').textContent='فایل صوتی جدید انتخاب نشده است.';
+$('coverCurrent').textContent='کاور جدید انتخاب نشده است.';
+$('coverPreview').classList.add('hidden');
+$('coverPreview').removeAttribute('src');
+status('songStatus','برای ثبت آهنگ جدید، اطلاعات را وارد کن.');
+}
+
+function fillSongForm(song){
+$('songTitle').value=song.title||'';
+$('songSlug').value=song.slug||'';
+$('songCategory').value=song.category_id||'';
+$('songReleaseDate').value=song.release_date||'';
+$('songDuration').value=song.duration_seconds??'';
+$('songCredits').value=song.credits||'';
+$('songDescription').value=song.description||'';
+$('songLyrics').value=song.lyrics||'';
+$('songSeoTitle').value=song.seo_title||'';
+$('songSeoDescription').value=song.seo_description||'';
+$('songPublished').checked=!!song.is_published;
+$('songAudioFile').value='';
+$('songCoverFile').value='';
+$('audioCurrent').textContent=song.audio_path?'فایل فعلی: '+song.audio_path:'هنوز فایل صوتی ثبت نشده است.';
+$('coverCurrent').textContent=song.cover_path?'کاور فعلی: '+song.cover_path:'هنوز کاوری ثبت نشده است.';
+if(song.cover_path&&song.cover_path.startsWith('http')){
+$('coverPreview').src=song.cover_path;
+$('coverPreview').classList.remove('hidden');
+}else{
+$('coverPreview').classList.add('hidden');
+}
+}
+
 function newRecord(){
 selected=null;
+if(isSongTable()){
+resetSongForm();
+renderRecords();
+return;
+}
 $('editor').value='{\n  \n}';
 status('editStatus','اطلاعات رکورد جدید را به شکل JSON وارد کن.');
+}
+
+function makeFilePath(file){
+const cleanName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+return Date.now()+'_'+Math.random().toString(36).slice(2,8)+'_'+cleanName;
+}
+
+async function uploadToBucket(bucket,file){
+const path=makeFilePath(file);
+const {data,error}=await db.storage.from(bucket).upload(path,file,{
+upsert:false,
+contentType:file.type||'application/octet-stream'
+});
+if(error)throw new Error('بارگذاری فایل ناموفق بود: '+error.message);
+return data.path;
+}
+
+async function saveSong(){
+const title=$('songTitle').value.trim();
+const slug=$('songSlug').value.trim();
+if(!title||!slug){
+status('songStatus','عنوان و شناسه آهنگ الزامی هستند.');
+return;
+}
+const durationValue=$('songDuration').value.trim();
+const duration=durationValue===''?null:Number(durationValue);
+if(duration!==null&&(!Number.isInteger(duration)||duration<0)){
+status('songStatus','مدت آهنگ باید یک عدد صحیح و غیرمنفی باشد.');
+return;
+}
+const audioFile=$('songAudioFile').files[0];
+const coverFile=$('songCoverFile').files[0];
+const oldAudio=selected?selected.audio_path:null;
+const oldCover=selected?selected.cover_path:null;
+
+$('saveSongBtn').disabled=true;
+status('songStatus','در حال آماده‌سازی اطلاعات آهنگ...');
+
+try{
+let audioPath=oldAudio;
+let coverPath=oldCover;
+
+if(audioFile){
+status('songStatus','در حال بارگذاری فایل صوتی...');
+audioPath=await uploadToBucket('music',audioFile);
+}
+if(coverFile){
+status('songStatus','در حال بارگذاری تصویر کاور...');
+coverPath=await uploadToBucket('covers',coverFile);
+}
+
+const record={
+title,
+slug,
+description:$('songDescription').value.trim()||null,
+lyrics:$('songLyrics').value||null,
+audio_path:audioPath||null,
+cover_path:coverPath||null,
+release_date:$('songReleaseDate').value||null,
+credits:$('songCredits').value.trim()||null,
+duration_seconds:duration,
+category_id:$('songCategory').value||null,
+is_published:$('songPublished').checked,
+seo_title:$('songSeoTitle').value.trim()||null,
+seo_description:$('songSeoDescription').value.trim()||null,
+updated_at:new Date().toISOString()
+};
+
+status('songStatus','در حال ذخیره اطلاعات در پایگاه داده...');
+let result;
+if(selected){
+result=await db.from('songs').update(record).eq('id',selected.id).select();
+}else{
+result=await db.from('songs').insert(record).select();
+}
+if(result.error)throw new Error('ذخیره آهنگ ناموفق بود: '+result.error.message);
+
+status('songStatus','آهنگ با موفقیت ذخیره شد.');
+await loadRecords();
+}catch(e){
+status('songStatus',e.message);
+}finally{
+$('saveSongBtn').disabled=false;
+}
+}
+
+async function deleteSong(){
+if(!selected||!selected.id){
+status('songStatus','ابتدا یک آهنگ از فهرست انتخاب کن.');
+return;
+}
+if(!confirm('آیا از حذف این آهنگ مطمئن هستی؟ این عملیات قابل بازگشت نیست.'))return;
+$('deleteSongBtn').disabled=true;
+const {error}=await db.from('songs').delete().eq('id',selected.id);
+$('deleteSongBtn').disabled=false;
+if(error){
+status('songStatus','حذف آهنگ ناموفق بود: '+error.message);
+return;
+}
+status('songStatus','آهنگ حذف شد.');
+await loadRecords();
 }
 
 async function saveRecord(){
 let object;
 try{
 object=JSON.parse($('editor').value);
-if(!object||Array.isArray(object)||typeof object!=='object'){
-throw new Error('باید یک شیء JSON وارد شود.');
-}
+if(!object||Array.isArray(object)||typeof object!=='object')throw new Error('باید یک شیء JSON وارد شود.');
 }catch(e){
 status('editStatus','JSON نامعتبر است: '+e.message);
 return;
 }
-
 status('editStatus','در حال ذخیره...');
-
 let result;
 if(selected){
 const id=selected.id;
-if(!id){
-status('editStatus','این رکورد شناسه id ندارد و قابل ویرایش خودکار نیست.');
-return;
-}
+if(!id){status('editStatus','این رکورد شناسه id ندارد.');return;}
 delete object.id;
 result=await db.from(currentTable).update(object).eq('id',id).select();
 }else{
 result=await db.from(currentTable).insert(object).select();
 }
-
 if(result.error){
 status('editStatus','ذخیره ناموفق: '+result.error.message);
 return;
 }
-
 status('editStatus','اطلاعات با موفقیت ذخیره شد.');
 await loadRecords();
 }
 
 async function deleteRecord(){
-if(!selected){
-status('editStatus','ابتدا یک رکورد انتخاب کن.');
-return;
-}
-if(!selected.id){
-status('editStatus','این رکورد شناسه id ندارد.');
-return;
-}
+if(!selected){status('editStatus','ابتدا یک رکورد انتخاب کن.');return;}
+if(!selected.id){status('editStatus','این رکورد شناسه id ندارد.');return;}
 if(!confirm('آیا از حذف این رکورد مطمئن هستی؟ این عملیات قابل بازگشت نیست.'))return;
-
 const {error}=await db.from(currentTable).delete().eq('id',selected.id);
-
-if(error){
-status('editStatus','حذف ناموفق: '+error.message);
-return;
-}
-
+if(error){status('editStatus','حذف ناموفق: '+error.message);return;}
 status('editStatus','رکورد حذف شد.');
 await loadRecords();
 }
 
 async function uploadFile(){
 const file=$('file').files[0];
-if(!file){
-status('uploadStatus','ابتدا یک فایل انتخاب کن.');
-return;
-}
-
+if(!file){status('uploadStatus','ابتدا یک فایل انتخاب کن.');return;}
 const bucket=$('bucket').value;
-const cleanName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
-const path=Date.now()+'_'+cleanName;
-
 status('uploadStatus','در حال بارگذاری...');
-
-const {data,error}=await db.storage
-.from(bucket)
-.upload(path,file,{upsert:false,contentType:file.type||'application/octet-stream'});
-
-if(error){
-status('uploadStatus','بارگذاری ناموفق: '+error.message);
-return;
+$('uploadBtn').disabled=true;
+try{
+const path=await uploadToBucket(bucket,file);
+const {data}=db.storage.from(bucket).getPublicUrl(path);
+status('uploadStatus','بارگذاری موفق بود.\nمسیر فایل: '+path+'\nنشانی فایل: '+data.publicUrl);
+}catch(e){
+status('uploadStatus',e.message);
+}finally{
+$('uploadBtn').disabled=false;
 }
-
-const {data:publicData}=db.storage.from(bucket).getPublicUrl(data.path);
-
-status('uploadStatus',
-'بارگذاری موفق بود.\nمسیر فایل: '+data.path+
-'\nنشانی فایل: '+publicData.publicUrl);
-
 }
 
 async function logout(){
@@ -386,11 +587,25 @@ renderRecords();
 $('uploadBtn').addEventListener('click',uploadFile);
 $('table').addEventListener('change',loadRecords);
 $('search').addEventListener('input',renderRecords);
-
-db.auth.onAuthStateChange((event,session)=>{
-if(event==='SIGNED_OUT')showPanel(false);
+$('saveSongBtn').addEventListener('click',saveSong);
+$('newSongBtn').addEventListener('click',newRecord);
+$('deleteSongBtn').addEventListener('click',deleteSong);
+$('songCoverFile').addEventListener('change',()=>{
+const file=$('songCoverFile').files[0];
+if(!file)return;
+$('coverCurrent').textContent='کاور انتخاب‌شده: '+file.name;
+const url=URL.createObjectURL(file);
+$('coverPreview').src=url;
+$('coverPreview').classList.remove('hidden');
+});
+$('songAudioFile').addEventListener('change',()=>{
+const file=$('songAudioFile').files[0];
+if(file)$('audioCurrent').textContent='فایل انتخاب‌شده: '+file.name;
 });
 
+db.auth.onAuthStateChange((event)=>{
+if(event==='SIGNED_OUT')showPanel(false);
+});
 checkSession();
 </script>
 </body>
