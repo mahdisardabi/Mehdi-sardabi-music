@@ -70,9 +70,9 @@ a{color:var(--gold)}
 <option value="news">اخبار</option>
 <option value="news_slider">اسلایدر اخبار</option>
 <option value="comments">نظرات کاربران</option>
-<option value="contact_message">پیام‌های تماس</option>
+<option value="contact_messages">پیام‌های تماس</option>
 <option value="newsletter_subscribers">اعضای خبرنامه</option>
-<option value="site_setting">تنظیمات سایت</option>
+<option value="site_settings">تنظیمات سایت</option>
 </select>
 </div>
 <div>
@@ -130,14 +130,14 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const $=id=>document.getElementById(id);
 const tables=[
-'song','categories','videos','gallery','news',
-'news_slider','comment','contact_message',
-'newsletter_subscribers','site_setting'
+'songs','categories','videos','gallery','news',
+'news_slider','comments','contact_messages',
+'newsletter_subscribers','site_settings'
 ];
 
 let selected=null;
 let currentRows=[];
-let currentTable='song';
+let currentTable='songs';
 
 function status(id,message){
 $(id).textContent=message;
