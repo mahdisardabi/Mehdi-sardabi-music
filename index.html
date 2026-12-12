@@ -1,507 +1,113 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="وب‌سایت رسمی مهدی سردابی؛ موسیقی، آثار هنری و تازه‌ترین فعالیت‌ها.">
-  <meta name="theme-color" content="#090909">
-  <title>مهدی سردابی | وب‌سایت رسمی</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10100f">
+<meta name="description" content="وب‌سایت رسمی مهدی سردابی؛ موسیقی، آثار، ویدئوها، رویدادها و ارتباط مستقیم.">
+<meta property="og:title" content="مهدی سردابی | وب‌سایت رسمی">
+<meta property="og:description" content="موسیقی، احساس و روایت">
+<meta property="og:type" content="website">
+<title>مهدی سردابی | وب‌سایت رسمی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#10100f;--panel:#191817;--panel2:#211f1c;--gold:#c9a66b;--gold2:#e6cc98;--cream:#eee5d5;--muted:#a9a092;--line:rgba(201,166,107,.24);--serif:'Cormorant Garamond',serif;--fa:'Noto Naskh Arabic',serif;--radius:22px;--shadow:0 18px 55px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--cream);font-family:var(--fa),serif;line-height:1.85}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}.eyebrow{color:var(--gold);letter-spacing:.08em;font-size:.9rem}.section{padding:88px 0;border-top:1px solid rgba(255,255,255,.055)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:30px}.section-head h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:600;margin:4px 0 0}.section-head p{color:var(--muted);margin:0;max-width:480px}.ornament{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px 0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 22px;border-radius:999px;border:1px solid var(--line);color:var(--cream);background:rgba(16,16,15,.65);transition:.25s}.btn:hover{background:var(--gold);color:#17130d;border-color:var(--gold)}.btn.primary{background:var(--gold);color:#17130d;border-color:var(--gold);font-weight:700}.btn:disabled{opacity:.55;cursor:not-allowed}.muted{color:var(--muted)}.empty{padding:28px;border:1px dashed var(--line);border-radius:18px;color:var(--muted);text-align:center}
+/* Entrance artwork: the original artwork is shown whole, never cropped. */
+.hero{position:relative;background:#090909;overflow:hidden}.hero-art{display:block;width:100%;height:auto;max-height:calc(100svh - 18px);object-fit:contain;margin:auto}.hero-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 20%,transparent 78%,rgba(0,0,0,.38))}.topbar{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px clamp(16px,4vw,54px);background:linear-gradient(180deg,rgba(0,0,0,.64),transparent)}.brand{font-size:1.35rem;color:var(--gold2);white-space:nowrap}.brand small{display:block;font:500 .65rem var(--serif);letter-spacing:.18em;color:#d5c5a6;text-align:center;margin-top:-5px}.nav{display:flex;align-items:center;gap:clamp(10px,2vw,25px);font-size:.92rem}.nav a{color:#f3ead9;opacity:.9;white-space:nowrap}.nav a:hover{color:var(--gold2)}.social-top{display:flex;gap:8px}.social-top a{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--gold2);font:600 .85rem var(--serif)}.menu-toggle{display:none;background:rgba(0,0,0,.45);border:1px solid var(--line);color:var(--gold2);border-radius:12px;padding:7px 11px}.hero-caption{position:absolute;bottom:clamp(15px,3vw,38px);left:0;right:0;text-align:center;color:#f4e7cc;text-shadow:0 2px 12px #000;font-size:clamp(.85rem,1.6vw,1.1rem);pointer-events:none}.hero-caption span{color:var(--gold2);padding:0 12px}
+/* Player */
+.player{display:grid;grid-template-columns:76px minmax(150px,1fr) auto minmax(120px,1.4fr) auto;align-items:center;gap:18px;padding:16px 18px;background:linear-gradient(120deg,#211e19,#151514);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);margin-top:-28px;position:relative;z-index:2}.player-cover{width:76px;height:76px;object-fit:cover;border-radius:13px;background:#29251e}.player-title{font-weight:700}.player-sub{color:var(--muted);font-size:.85rem}.player-controls{display:flex;align-items:center;gap:8px}.round{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;background:var(--gold);color:#17130d;font-size:1rem}.trackline{display:flex;align-items:center;gap:12px;min-width:0}.trackline input{width:100%;accent-color:var(--gold)}.time{font: .8rem var(--serif);direction:ltr;color:var(--muted);white-space:nowrap}.player-actions{display:flex;gap:8px}.icon-btn{border:1px solid var(--line);background:transparent;color:var(--gold2);border-radius:12px;padding:8px 12px}
+/* Profile and content */
+.profile-grid{display:grid;grid-template-columns:minmax(260px,.85fr) 1.15fr;gap:42px;align-items:center}.portrait-frame{position:relative;padding:12px;border:1px solid var(--line);border-radius:180px 180px 24px 24px;max-width:420px;margin:auto;background:linear-gradient(145deg,#29251e,#121211);box-shadow:var(--shadow)}.portrait-frame:before{content:'';position:absolute;inset:5px;border:1px solid rgba(230,204,152,.2);border-radius:180px 180px 18px 18px;pointer-events:none}.portrait-frame img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;border-radius:170px 170px 16px 16px}.profile-copy h2{font-size:clamp(2rem,4vw,3.2rem);margin:5px 0}.profile-copy p{color:#c6bdae;line-height:2.2}.profile-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{background:linear-gradient(145deg,#211f1b,#171716);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 10px 35px rgba(0,0,0,.16);min-width:0}.card-media{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#29251e}.card-body{padding:18px}.card h3{margin:0 0 6px;font-size:1.18rem}.card p{margin:0;color:var(--muted);font-size:.92rem}.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:17px}.small-btn{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--gold2);padding:7px 14px}.small-btn:hover{background:var(--gold);color:#17130d}.tag{font-size:.78rem;color:var(--gold2)}.video-frame{width:100%;aspect-ratio:16/9;border:0;display:block;background:#090909}.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.gallery-item{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:#171615}.gallery-item img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .45s}.gallery-item:hover img{transform:scale(1.04)}.gallery-item p{margin:8px 12px;color:var(--muted);font-size:.85rem}.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+/* Forms */
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px}.contact-aside,.form-panel{background:linear-gradient(145deg,#211f1b,#171716);border:1px solid var(--line);border-radius:var(--radius);padding:26px}.contact-aside h3{font-size:1.4rem;margin-top:0}.contact-aside p{color:var(--muted)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{color:#d7cbb7;font-size:.9rem}.field input,.field textarea{width:100%;background:#111110;border:1px solid rgba(201,166,107,.2);border-radius:12px;padding:11px 13px;color:var(--cream);outline:none}.field input:focus,.field textarea:focus{border-color:var(--gold)}.field textarea{min-height:125px;resize:vertical}.form-status{min-height:28px;color:var(--gold2);font-size:.9rem;margin:9px 0 0}.comment-list{display:grid;gap:12px;margin:20px 0}.comment{padding:16px;border:1px solid var(--line);border-radius:15px;background:#191817}.comment strong{color:var(--gold2)}.comment time{color:var(--muted);font: .78rem var(--serif);margin-right:8px}.comment p{margin:6px 0 0;color:#d2c8b8}.newsletter{display:flex;gap:10px;max-width:540px}.newsletter input{flex:1;min-width:0;background:#111;border:1px solid var(--line);border-radius:999px;padding:11px 16px;color:var(--cream)}footer{padding:34px 0 45px;border-top:1px solid var(--line);text-align:center;color:var(--muted)}footer .footer-brand{color:var(--gold2);font-size:1.35rem}.footer-social{display:flex;justify-content:center;gap:16px;margin:12px 0 18px;color:var(--gold2)}
+@media(max-width:900px){.topbar{padding:12px 16px}.nav{gap:10px;font-size:.82rem}.social-top{display:none}.player{grid-template-columns:58px 1fr auto;gap:12px}.player-cover{width:58px;height:58px}.trackline{grid-column:1/-1;grid-row:2}.player-actions{display:none}.profile-grid{gap:25px}.cards,.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.wrap{width:min(100% - 26px,520px)}.section{padding:62px 0}.section-head{display:block}.section-head p{margin-top:8px}.hero-art{width:100%;max-height:none;height:auto}.topbar{align-items:flex-start}.brand{font-size:1.05rem}.brand small{font-size:.55rem}.menu-toggle{display:block}.nav{display:none;position:absolute;top:58px;right:13px;left:13px;padding:15px;background:rgba(15,14,13,.97);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}.nav.open{display:flex}.nav a{padding:6px 8px}.hero-caption{display:none}.player{margin-top:12px;padding:12px;grid-template-columns:52px 1fr auto;border-radius:17px}.player-cover{width:52px;height:52px}.player-title{font-size:.92rem}.player-sub{font-size:.76rem}.player-controls .round{width:38px;height:38px}.trackline{gap:8px}.profile-grid,.contact-grid{grid-template-columns:1fr}.portrait-frame{max-width:310px}.profile-copy{text-align:center}.profile-links{justify-content:center}.cards,.news-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.newsletter{flex-direction:column}.newsletter .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    *{box-sizing:border-box;margin:0;padding:0}
-
-    html{scroll-behavior:smooth}
-
-    body{
-      background:#090909;
-      color:#eee7d9;
-      font-family:'Vazirmatn',Tahoma,sans-serif;
-      line-height:1.9;
-    }
-
-    a{color:inherit;text-decoration:none}
-
-    :root{
-      --gold:#d8b875;
-      --gold-light:#f0d9a5;
-      --muted:#a9a092;
-      --panel:#15130f;
-      --border:rgba(216,184,117,.24);
-    }
-
-    .container{
-      width:min(1160px,90%);
-      margin:auto;
-    }
-
-    header{
-      position:absolute;
-      top:0;
-      right:0;
-      left:0;
-      z-index:20;
-      background:linear-gradient(to bottom,rgba(0,0,0,.8),transparent);
-    }
-
-    nav{
-      min-height:88px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:25px;
-    }
-
-    .logo{
-      font-size:23px;
-      font-weight:700;
-      color:var(--gold-light);
-      letter-spacing:-1px;
-    }
-
-    .menu{
-      display:flex;
-      align-items:center;
-      gap:30px;
-      flex-wrap:wrap;
-      font-size:13px;
-      color:#e4ddcf;
-    }
-
-    .menu a{
-      transition:.3s;
-    }
-
-    .menu a:hover{color:var(--gold)}
-
-    .hero{
-      min-height:760px;
-      position:relative;
-      display:flex;
-      align-items:center;
-      overflow:hidden;
-      background:
-        radial-gradient(ellipse at 75% 45%,rgba(126,91,42,.22),transparent 48%),
-        linear-gradient(115deg,#090909 15%,#17130e 65%,#080808);
-      padding:125px 0 75px;
-    }
-
-    .hero:before{
-      content:"";
-      position:absolute;
-      inset:0;
-      opacity:.18;
-      background-image:
-        radial-gradient(1px 1px at 15% 20%,#fff,transparent),
-        radial-gradient(1px 1px at 80% 30%,#fff,transparent),
-        radial-gradient(2px 2px at 50% 70%,#d8b875,transparent),
-        radial-gradient(1px 1px at 90% 80%,#fff,transparent);
-      background-size:190px 190px;
-      pointer-events:none;
-    }
-
-    .hero-inner{
-      position:relative;
-      z-index:2;
-      display:grid;
-      grid-template-columns:1fr 390px;
-      align-items:center;
-      gap:75px;
-    }
-
-    .hero-content{text-align:center}
-
-    .eyebrow{
-      color:var(--gold);
-      font-size:12px;
-      letter-spacing:4px;
-      margin-bottom:28px;
-    }
-
-    .poem{
-      font-family:'Noto Nastaliq Urdu',serif;
-      color:var(--gold-light);
-      font-size:clamp(27px,4.2vw,48px);
-      line-height:2.35;
-      text-shadow:0 4px 25px rgba(216,184,117,.2);
-      transform:rotate(-1deg);
-      margin-bottom:25px;
-    }
-
-    .poem-line{display:block}
-
-    .poem-author{
-      color:#b5a98f;
-      font-size:13px;
-      margin:5px 0 30px;
-    }
-
-    .hero-name{
-      font-size:clamp(29px,4vw,43px);
-      font-weight:600;
-      color:#f4ead6;
-      margin-bottom:4px;
-    }
-
-    .hero-subtitle{
-      color:var(--muted);
-      font-size:14px;
-      margin-bottom:27px;
-    }
-
-    .button{
-      display:inline-block;
-      padding:11px 28px;
-      border:1px solid var(--gold);
-      color:var(--gold-light);
-      border-radius:3px;
-      font-size:13px;
-      margin:5px;
-      transition:.3s;
-    }
-
-    .button:hover{
-      background:var(--gold);
-      color:#100e0a;
-    }
-
-    .hero-photo{
-      height:490px;
-      border:1px solid rgba(216,184,117,.55);
-      padding:8px;
-      border-radius:190px 190px 8px 8px;
-      background:rgba(216,184,117,.06);
-      box-shadow:0 20px 70px #000;
-    }
-
-    .hero-photo img{
-      display:block;
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      object-position:center;
-      border-radius:180px 180px 5px 5px;
-    }
-
-    .divider{
-      width:100px;
-      height:1px;
-      background:linear-gradient(90deg,transparent,var(--gold),transparent);
-      margin:0 auto;
-    }
-
-    section{padding:95px 0}
-
-    .section-heading{
-      text-align:center;
-      margin-bottom:48px;
-    }
-
-    .section-heading span{
-      color:var(--gold);
-      font-size:11px;
-      letter-spacing:3px;
-    }
-
-    .section-title{
-      color:var(--gold-light);
-      font-size:30px;
-      font-weight:500;
-      margin-top:8px;
-    }
-
-    .about{
-      max-width:760px;
-      margin:auto;
-      text-align:center;
-      color:#bcb4a7;
-      font-size:15px;
-      line-height:2.5;
-    }
-
-    .music-section{
-      background:linear-gradient(180deg,#0b0b0b,#15120e,#0b0b0b);
-    }
-
-    .music-grid,.gallery-grid{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:25px;
-    }
-
-    .card{
-      background:linear-gradient(145deg,#1b1812,#100f0d);
-      border:1px solid var(--border);
-      padding:18px;
-      text-align:center;
-      transition:.35s;
-    }
-
-    .card:hover{
-      transform:translateY(-7px);
-      border-color:var(--gold);
-      box-shadow:0 15px 40px rgba(0,0,0,.35);
-    }
-
-    .cover{
-      aspect-ratio:1/1;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      background:
-        radial-gradient(circle,#49391e,#19150f 65%,#0d0c0a);
-      color:var(--gold);
-      font-family:'Noto Nastaliq Urdu',serif;
-      font-size:26px;
-      margin-bottom:18px;
-    }
-
-    .card h3{
-      color:var(--gold-light);
-      font-size:17px;
-      margin-bottom:7px;
-    }
-
-    .card p{
-      color:#999084;
-      font-size:12px;
-    }
-
-    .gallery-placeholder{
-      aspect-ratio:4/3;
-      background:linear-gradient(140deg,#282117,#100e0b);
-      border:1px solid var(--border);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      color:#bba16c;
-      font-size:14px;
-      transition:.3s;
-    }
-
-    .gallery-placeholder:hover{
-      border-color:var(--gold);
-      transform:scale(1.02);
-    }
-
-    .contact{
-      text-align:center;
-      color:#bcb4a7;
-      font-size:14px;
-      line-height:2.5;
-    }
-
-    footer{
-      border-top:1px solid var(--border);
-      text-align:center;
-      padding:30px 15px;
-      color:#898174;
-      font-size:12px;
-      background:#080808;
-    }
-
-    footer strong{color:var(--gold)}
-
-    @media(max-width:800px){
-      nav{
-        flex-direction:column;
-        justify-content:center;
-        padding:15px 0;
-        gap:10px;
-      }
-
-      .menu{
-        justify-content:center;
-        gap:16px;
-        font-size:12px;
-      }
-
-      .hero{
-        min-height:auto;
-        padding:145px 0 65px;
-      }
-
-      .hero-inner{
-        grid-template-columns:1fr;
-        gap:40px;
-      }
-
-      .hero-photo{
-        grid-row:1;
-        width:100%;
-        max-width:320px;
-        height:390px;
-        margin:auto;
-      }
-
-      .hero-content{grid-row:2}
-
-      .poem{
-        font-size:clamp(24px,6vw,35px);
-      }
-
-      .music-grid,.gallery-grid{
-        grid-template-columns:repeat(2,1fr);
-        gap:14px;
-      }
-
-      section{padding:65px 0}
-    }
-
-    @media(max-width:430px){
-      .music-grid,.gallery-grid{
-        grid-template-columns:1fr;
-      }
-
-      .hero-photo{
-        max-width:280px;
-        height:350px;
-      }
-
-      .section-title{font-size:25px}
-    }
-  </style>
+/* Approved second-page artwork: original calligraphy board with the real portrait floating without a frame. */
+.about-section{padding-top:58px}.about-art-wrap{position:relative;width:100%;overflow:hidden;border-radius:4px;background:#292a2b;box-shadow:0 24px 60px rgba(0,0,0,.34)}.about-board{display:block;width:100%;height:auto;object-fit:contain}.about-portrait{position:absolute;top:5%;right:5%;width:23%;height:88%;object-fit:cover;object-position:center 24%;border:0;border-radius:0;box-shadow:0 18px 35px rgba(0,0,0,.45),18px 12px 30px rgba(0,0,0,.22);filter:drop-shadow(0 5px 12px rgba(0,0,0,.25))}.about-section .profile-copy{max-width:760px;margin:34px auto 0;text-align:center}.about-section .profile-copy p{margin-inline:auto}.portrait-frame{display:none}
+@media(max-width:640px){.about-section{padding-top:42px}.about-art-wrap{border-radius:3px}.about-portrait{top:5%;right:4%;width:25%;height:88%;object-position:center 24%;box-shadow:0 10px 20px rgba(0,0,0,.4)}}
+</style>
 </head>
-
 <body>
-
-<header>
-  <nav class="container">
-    <div class="logo">مهدی سردابی</div>
-    <div class="menu">
-      <a href="#home">خانه</a>
-      <a href="#about">درباره من</a>
-      <a href="#music">موسیقی</a>
-      <a href="#gallery">گالری</a>
-      <a href="#contact">ارتباط</a>
-    </div>
-  </nav>
+<header class="hero" id="home">
+  <img class="hero-art" src="https://itlmfuxdrvfjtzyvsydj.supabase.co/storage/v1/object/public/gallery/761206643_1796985569409886.jpeg" alt="اثر هنری حافظ با شعر چو رسی به طور سینا، ارنی بگو و بگذر؛ تو جواب دوست بشنو، نه جواب لن ترانی" fetchpriority="high">
+  <div class="hero-shade"></div>
+  <div class="topbar">
+    <a class="brand" href="#home">مهدی سردابی<small>OFFICIAL MUSIC</small></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+    <nav class="nav" id="mainNav" aria-label="ناوبری اصلی">
+      <a href="#home">خانه</a><a href="#about">درباره من</a><a href="#music">موسیقی</a><a href="#videos">ویدئوها</a><a href="#events">رویدادها</a><a href="#gallery">گالری</a><a href="#contact">ارتباط</a>
+    </nav>
+    <div class="social-top" id="topSocial"></div>
+  </div>
 </header>
-
 <main>
-
-  <section class="hero" id="home">
-    <div class="container hero-inner">
-
-      <div class="hero-content">
-        <div class="eyebrow">OFFICIAL MUSIC WEBSITE</div>
-
-        <div class="poem">
-          <span class="poem-line">چو رسی به طور سینا، ارنی بگو و بگذر</span>
-          <span class="poem-line">تو جواب دوست بشنو، نه جواب لن ترانی</span>
-        </div>
-
-        <div class="poem-author">شعری با حال‌وهوای عرفانی و عاشقانه</div>
-
-        <div class="divider"></div>
-
-        <h1 class="hero-name">مهدی سردابی</h1>
-        <p class="hero-subtitle">موسیقی، احساس و روایت</p>
-
-        <a class="button" href="#music">شنیدن آثار</a>
-        <a class="button" href="#about">درباره من</a>
-      </div>
-
-      <div class="hero-photo">
-        <img src="997796278_1796820183981463.jpeg" alt="مهدی سردابی">
-      </div>
-
-    </div>
+<div class="wrap">
+  <section class="player" aria-label="پخش‌کننده موسیقی">
+    <img class="player-cover" id="playerCover" src="https://itlmfuxdrvfjtzyvsydj.supabase.co/storage/v1/object/public/gallery/761206643_1796985569409886.jpeg" alt="جلد اثر">
+    <div><div class="player-title" id="playerTitle">به آثار مهدی سردابی خوش آمدید</div><div class="player-sub" id="playerSub">برای شنیدن، یک آهنگ را انتخاب کنید</div></div>
+    <div class="player-controls"><button class="round" id="playPause" aria-label="پخش یا توقف">▶</button></div>
+    <div class="trackline"><input id="seek" type="range" min="0" max="100" value="0" aria-label="موقعیت پخش"><span class="time" id="playerTime">00:00 / 00:00</span></div>
+    <div class="player-actions"><button class="icon-btn" id="downloadTrack" title="دریافت آهنگ" aria-label="دریافت آهنگ">↓</button></div>
+    <audio id="audio" preload="metadata"></audio>
   </section>
-
-  <section id="about">
-    <div class="container">
-      <div class="section-heading">
-        <span>ABOUT THE ARTIST</span>
-        <h2 class="section-title">درباره من</h2>
-      </div>
-
-      <div class="about">
-        به دنیای موسیقی مهدی سردابی خوش آمدید.
-        اینجا خانه‌ای برای آثار موسیقی، احساسات و روایت‌های هنری است؛
-        جایی برای شنیدن، دیدن و همراه شدن با دنیای موسیقی.
-      </div>
-    </div>
-  </section>
-
-  <section class="music-section" id="music">
-    <div class="container">
-      <div class="section-heading">
-        <span>MUSIC COLLECTION</span>
-        <h2 class="section-title">آثار موسیقی</h2>
-      </div>
-
-      <div class="music-grid">
-        <div class="card">
-          <div class="cover">موسیقی</div>
-          <h3>به‌زودی</h3>
-          <p>آثار منتشرشده</p>
-        </div>
-
-        <div class="card">
-          <div class="cover">آواز</div>
-          <h3>به‌زودی</h3>
-          <p>جدیدترین آهنگ‌ها</p>
-        </div>
-
-        <div class="card">
-          <div class="cover">احساس</div>
-          <h3>به‌زودی</h3>
-          <p>مجموعه آثار هنری</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="gallery">
-    <div class="container">
-      <div class="section-heading">
-        <span>PHOTO & VIDEO</span>
-        <h2 class="section-title">گالری تصاویر</h2>
-      </div>
-
-      <div class="gallery-grid">
-        <div class="gallery-placeholder">تصاویر هنری</div>
-        <div class="gallery-placeholder">لحظه‌ها</div>
-        <div class="gallery-placeholder">پشت صحنه</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="container">
-      <div class="section-heading">
-        <span>GET IN TOUCH</span>
-        <h2 class="section-title">ارتباط با من</h2>
-      </div>
-
-      <div class="contact">
-        برای ارتباط، همکاری هنری و دنبال کردن تازه‌ترین آثار،
-        از راه‌های ارتباطی رسمی استفاده کنید.
-      </div>
-    </div>
-  </section>
-
+</div>
+<section class="section about-section" id="about">
+ <div class="wrap">
+  <div class="about-art-wrap">
+   <img class="about-board" src="https://itlmfuxdrvfjtzyvsydj.supabase.co/storage/v1/object/public/gallery/IMG_1677.jpeg" alt="تابلوی خوشنویسی اختصاصی مهدی سردابی" loading="lazy">
+   <img class="about-portrait" src="https://raw.githubusercontent.com/mahdisardabi/Mehdi-sardabi-music/main/997796278_1796820183981463.jpeg" alt="تصویر واقعی مهدی سردابی" loading="lazy">
+  </div>
+  <div class="profile-copy"><div class="eyebrow">درباره هنرمند</div><h2>مهدی سردابی</h2><div class="ornament"></div><p id="bioText">موسیقی برای من زبان احساس و روایت است؛ راهی برای بیان لحظه‌ها، خاطره‌ها و حرف‌هایی که گاهی در کلمات نمی‌گنجند. در اینجا می‌توانید آثار، ویدئوها و تازه‌ترین خبرهای من را دنبال کنید.</p><div class="profile-links" id="profileSocial"></div></div>
+ </div>
+</section>
+<section class="section" id="music"><div class="wrap"><div class="section-head"><div><div class="eyebrow">آرشیو شنیداری</div><h2>موسیقی و آثار</h2></div><p>آهنگ‌های منتشرشده را بشنوید و در صورت فعال بودن فایل، دریافت کنید.</p></div><div class="cards" id="songGrid"><div class="empty">در حال دریافت آثار…</div></div></div></section>
+<section class="section" id="videos"><div class="wrap"><div class="section-head"><div><div class="eyebrow">تصویر و صدا</div><h2>ویدئوها</h2></div><p>اجراها، نماهنگ‌ها و ویدئوهای منتشرشده.</p></div><div class="cards" id="videoGrid"><div class="empty">در حال دریافت ویدئوها…</div></div></div></section>
+<section class="section" id="events"><div class="wrap"><div class="section-head"><div><div class="eyebrow">دیدارهای پیش‌رو</div><h2>کنسرت‌ها و رویدادها</h2></div><p>اطلاعیه‌های رویداد و برنامه‌های هنری.</p></div><div class="news-grid" id="eventGrid"><div class="empty">رویداد منتشرشده‌ای ثبت نشده است.</div></div><p class="muted" style="font-size:.82rem;margin-top:12px">برای نمایش یک رویداد، در پنل مدیریت آن را در بخش اخبار ثبت کنید و ابتدای نشانی (slug) آن «event-» بگذارید.</p></div></section>
+<section class="section" id="gallery"><div class="wrap"><div class="section-head"><div><div class="eyebrow">لحظه‌ها و قاب‌ها</div><h2>گالری تصاویر</h2></div><p>تصاویر منتخب و پشت‌صحنه‌ها.</p></div><div class="gallery-grid" id="galleryGrid"><div class="empty">در حال دریافت تصاویر…</div></div></div></section>
+<section class="section" id="news"><div class="wrap"><div class="section-head"><div><div class="eyebrow">تازه‌ها</div><h2>خبرها و یادداشت‌ها</h2></div></div><div class="news-grid" id="newsGrid"><div class="empty">خبری منتشر نشده است.</div></div></div></section>
+<section class="section" id="contact"><div class="wrap"><div class="section-head"><div><div class="eyebrow">در تماس بمانیم</div><h2>ارتباط با من</h2></div><p>برای همکاری، دعوت به اجرا یا ارسال پیام، از فرم زیر استفاده کنید.</p></div>
+ <div class="contact-grid"><aside class="contact-aside"><h3>راه‌های ارتباطی</h3><p>پیام شما مستقیماً در بخش مدیریت سایت ثبت می‌شود و پس از بررسی پاسخ داده خواهد شد.</p><div id="contactDetails" class="profile-links"></div><div class="ornament"></div><h3>خبرنامه</h3><p>برای دریافت خبر انتشار آثار و برنامه‌ها، ایمیل خود را ثبت کنید.</p><form id="newsletterForm" class="newsletter"><input type="email" name="email" placeholder="ایمیل شما" required maxlength="254"><button class="btn primary" type="submit">عضویت</button></form><div class="form-status" id="newsletterStatus" aria-live="polite"></div></aside>
+ <div class="form-panel"><form id="contactForm" class="form-grid"><div class="field"><label for="contactName">نام *</label><input id="contactName" name="name" required minlength="2" maxlength="100"></div><div class="field"><label for="contactEmail">ایمیل</label><input id="contactEmail" name="email" type="email" maxlength="254"></div><div class="field"><label for="contactPhone">شماره تماس</label><input id="contactPhone" name="phone" type="tel" maxlength="40"></div><div class="field"><label for="contactSubject">موضوع</label><input id="contactSubject" name="subject" maxlength="180"></div><div class="field full"><label for="contactMessage">متن پیام *</label><textarea id="contactMessage" name="message" required minlength="2" maxlength="5000"></textarea></div><div class="field full"><button class="btn primary" type="submit">ارسال پیام</button><div class="form-status" id="contactStatus" aria-live="polite"></div></div></form></div></div>
+ </div>
+</section>
+<section class="section" id="comments"><div class="wrap"><div class="section-head"><div><div class="eyebrow">گفت‌وگو</div><h2>دیدگاه شنوندگان</h2></div><p>دیدگاه شما پس از تأیید مدیریت در سایت نمایش داده می‌شود.</p></div><div id="commentList" class="comment-list"><div class="empty">هنوز دیدگاهی ثبت نشده است.</div></div><div class="form-panel"><form id="commentForm" class="form-grid"><div class="field"><label for="commentName">نام *</label><input id="commentName" name="name" required minlength="2" maxlength="80"></div><div class="field full"><label for="commentMessage">دیدگاه *</label><textarea id="commentMessage" name="message" required minlength="2" maxlength="3000"></textarea></div><div class="field full"><button class="btn primary" type="submit">ثبت دیدگاه</button><div class="form-status" id="commentStatus" aria-live="polite"></div></div></form></div></div></section>
 </main>
-
-<footer>
-  © تمامی حقوق این وب‌سایت متعلق به <strong>مهدی سردابی</strong> است.
-</footer>
-
+<footer><div class="wrap"><div class="footer-brand">مهدی سردابی</div><div class="footer-social" id="footerSocial"></div><div>© <span id="year"></span> تمامی حقوق این وب‌سایت متعلق به مهدی سردابی است.</div></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  const SUPABASE_URL = 'https://itlmfuxdrvfjtzyvsydj.supabase.co';
-  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_pgWqmJHzkWK8imLtrjnNgQ_LP77UVp6';
-
-  window.supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-  );
+'use strict';
+const SUPABASE_URL='https://itlmfuxdrvfjtzyvsydj.supabase.co';
+const SUPABASE_KEY='sb_publishable_pgWqmJHzkWK8imLtrjnNgQ_LP77UVp6';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=s=>document.querySelector(s);
+const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BUCKETS={music:'music',covers:'covers',gallery:'gallery',videos:'videos'};
+function storageUrl(bucket,path){if(!path)return '';if(/^https?:\/\//i.test(path))return path;return db.storage.from(bucket).getPublicUrl(String(path).replace(/^\/+/, '')).data.publicUrl}
+function settingValue(obj){if(obj&&typeof obj==='object'&&'url'in obj)return obj.url;if(typeof obj==='string')return obj;return ''}
+const SOCIAL_META={instagram:['اینستاگرام','IG'],telegram:['تلگرام','TG'],youtube:['یوتیوب','YT'],spotify:['اسپاتیفای','SP'],website:['وب‌سایت','WEB']};
+let socialLinks={},songs=[],activeSong=-1;
+function renderSocial(){const entries=Object.entries(socialLinks).filter(([k,v])=>SOCIAL_META[k]&&v);const markup=entries.map(([k,v])=>`<a class="btn" href="${escapeHTML(v)}" target="_blank" rel="noopener noreferrer">${SOCIAL_META[k][1]} · ${SOCIAL_META[k][0]}</a>`).join('');['#profileSocial','#contactDetails'].forEach(id=>$(id).innerHTML=markup);$('#topSocial').innerHTML=entries.slice(0,4).map(([k,v])=>`<a href="${escapeHTML(v)}" target="_blank" rel="noopener noreferrer" aria-label="${SOCIAL_META[k][0]}">${SOCIAL_META[k][1]}</a>`).join('');$('#footerSocial').innerHTML=entries.map(([k,v])=>`<a href="${escapeHTML(v)}" target="_blank" rel="noopener noreferrer">${SOCIAL_META[k][0]}</a>`).join('')}
+async function loadSettings(){const {data,error}=await db.from('site_settings').select('key,value').eq('is_public',true);if(error){console.warn('settings',error.message);return}const s=Object.fromEntries((data||[]).map(x=>[x.key,x.value]));const bio=s.bio??s.about??s.artist_bio;if(typeof bio==='string'&&bio.trim())$('#bioText').textContent=bio;const socials=s.social_links??s.socials??{};if(socials&&typeof socials==='object'){for(const k of Object.keys(SOCIAL_META)){const v=settingValue(socials[k]??s[k]);if(v)socialLinks[k]=v}}renderSocial()}
+function setPlayer(song,index){activeSong=index;const path=storageUrl('music',song.audio_path);const cover=storageUrl('covers',song.cover_path);$('#playerTitle').textContent=song.title||'بدون عنوان';$('#playerSub').textContent=song.credits||'مهدی سردابی';$('#playerCover').src=cover||'https://itlmfuxdrvfjtzyvsydj.supabase.co/storage/v1/object/public/gallery/761206643_1796985569409886.jpeg';$('#audio').src=path||'';$('#seek').value=0;$('#playerTime').textContent='00:00 / 00:00';$('#playPause').textContent='▶';if(path)$('#audio').play().then(()=>$('#playPause').textContent='Ⅱ').catch(()=>{});}
+function fmtTime(n){if(!Number.isFinite(n))return'00:00';return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(Math.floor(n%60)).padStart(2,'0')}`}
+async function loadSongs(){const {data,error}=await db.from('songs').select('id,title,slug,description,lyrics,audio_path,cover_path,release_date,credits,duration_seconds,category_id').eq('is_published',true).order('release_date',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false});if(error){$('#songGrid').innerHTML='<div class="empty">دریافت آثار ممکن نشد. لطفاً بعداً دوباره تلاش کنید.</div>';console.error(error);return}songs=data||[];if(!songs.length){$('#songGrid').innerHTML='<div class="empty">هنوز اثری برای انتشار ثبت نشده است.</div>';return}$('#songGrid').innerHTML=songs.map((s,i)=>`<article class="card"><img class="card-media" src="${escapeHTML(storageUrl('covers',s.cover_path)||'https://itlmfuxdrvfjtzyvsydj.supabase.co/storage/v1/object/public/gallery/761206643_1796985569409886.jpeg')}" alt="جلد ${escapeHTML(s.title)}" loading="lazy"><div class="card-body"><span class="tag">${s.release_date?escapeHTML(s.release_date):'اثر منتشرشده'}</span><h3>${escapeHTML(s.title)}</h3><p>${escapeHTML(s.description||s.credits||'مهدی سردابی')}</p><div class="card-foot"><button class="small-btn" data-play="${i}" ${s.audio_path?'':'disabled'}>${s.audio_path?'▶ شنیدن':'فایل صوتی به‌زودی'}</button><span class="muted">${s.duration_seconds?fmtTime(s.duration_seconds):''}</span></div></div></article>`).join('');$('#songGrid').querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>setPlayer(songs[Number(b.dataset.play)],Number(b.dataset.play))))}
+function videoEmbed(url){try{const u=new URL(url);if(u.hostname.includes('youtu.be'))return 'https://www.youtube-nocookie.com/embed/'+u.pathname.slice(1);if(u.hostname.includes('youtube.com')){const id=u.searchParams.get('v')||u.pathname.split('/').filter(Boolean).pop();if(id==='shorts'||id==='embed')return '';return 'https://www.youtube-nocookie.com/embed/'+id}if(u.hostname.includes('vimeo.com'))return 'https://player.vimeo.com/video/'+u.pathname.split('/').filter(Boolean).pop()}catch{}return ''}
+async function loadVideos(){const {data,error}=await db.from('videos').select('id,title,description,video_url,thumbnail_path,sort_order').eq('is_published',true).order('sort_order',{ascending:true}).order('created_at',{ascending:false});if(error){$('#videoGrid').innerHTML='<div class="empty">دریافت ویدئوها ممکن نشد.</div>';return}if(!data?.length){$('#videoGrid').innerHTML='<div class="empty">هنوز ویدئویی منتشر نشده است.</div>';return}$('#videoGrid').innerHTML=data.map(v=>{const embed=videoEmbed(v.video_url||'');const thumb=storageUrl('videos',v.thumbnail_path);return `<article class="card">${embed?`<iframe class="video-frame" src="${escapeHTML(embed)}" title="${escapeHTML(v.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`:thumb?`<a href="${escapeHTML(v.video_url||thumb)}" target="_blank" rel="noopener"><img class="card-media" src="${escapeHTML(thumb)}" alt="${escapeHTML(v.title)}" loading="lazy"></a>`:`<div class="empty">پیوند ویدئو</div>`}<div class="card-body"><h3>${escapeHTML(v.title)}</h3><p>${escapeHTML(v.description||'')}</p></div></article>`}).join('')}
+async function loadGallery(){const {data,error}=await db.from('gallery').select('id,title,description,image_path,sort_order').eq('is_published',true).order('sort_order',{ascending:true}).order('created_at',{ascending:false});if(error||!data?.length){$('#galleryGrid').innerHTML='<div class="empty">هنوز تصویری در گالری منتشر نشده است.</div>';return}$('#galleryGrid').innerHTML=data.map(g=>`<a class="gallery-item" href="${escapeHTML(storageUrl('gallery',g.image_path))}" target="_blank" rel="noopener"><img src="${escapeHTML(storageUrl('gallery',g.image_path))}" alt="${escapeHTML(g.title||'گالری مهدی سردابی')}" loading="lazy"><p>${escapeHTML(g.title||g.description||'')}</p></a>`).join('')}
+async function loadNews(){const {data,error}=await db.from('news').select('id,title,slug,content,cover_path,published_at,created_at').eq('is_published',true).order('published_at',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false});if(error){console.warn('news',error.message);return}const all=data||[];const events=all.filter(n=>String(n.slug||'').toLowerCase().startsWith('event-'));const news=all.filter(n=>!String(n.slug||'').toLowerCase().startsWith('event-'));const card=n=>`<article class="card">${n.cover_path?`<img class="card-media" src="${escapeHTML(storageUrl('covers',n.cover_path))}" alt="${escapeHTML(n.title)}" loading="lazy">`:''}<div class="card-body"><span class="tag">${escapeHTML(n.published_at?new Date(n.published_at).toLocaleDateString('fa-IR'):'')}</span><h3>${escapeHTML(n.title)}</h3><p>${escapeHTML((n.content||'').slice(0,230))}</p></div></article>`;$('#eventGrid').innerHTML=events.length?events.map(card).join(''):'<div class="empty">رویداد منتشرشده‌ای ثبت نشده است.</div>';$('#newsGrid').innerHTML=news.length?news.map(card).join(''):'<div class="empty">خبر منتشرشده‌ای ثبت نشده است.</div>'}
+async function loadComments(){const {data,error}=await db.from('comments').select('id,name,message,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(30);if(error||!data?.length){$('#commentList').innerHTML='<div class="empty">هنوز دیدگاه تأییدشده‌ای ثبت نشده است.</div>';return}$('#commentList').innerHTML=data.map(c=>`<article class="comment"><strong>${escapeHTML(c.name)}</strong><time>${new Date(c.created_at).toLocaleDateString('fa-IR')}</time><p>${escapeHTML(c.message)}</p></article>`).join('')}
+function bindForm(formId,statusId,table,payloadFn,successText){$(formId).addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;const btn=form.querySelector('button[type="submit"]');const status=$(statusId);btn.disabled=true;status.textContent='در حال ارسال…';try{const payload=payloadFn(new FormData(form));const {error}=await db.from(table).insert(payload);if(error)throw error;status.textContent=successText;form.reset();if(table==='comments')loadComments()}catch(err){console.error(table,err);status.textContent='ارسال انجام نشد. لطفاً اطلاعات را بررسی و دوباره تلاش کنید.'}finally{btn.disabled=false}})}
+bindForm('#contactForm','#contactStatus','contact_messages',f=>({name:String(f.get('name')||'').trim(),email:String(f.get('email')||'').trim()||null,phone:String(f.get('phone')||'').trim()||null,subject:String(f.get('subject')||'').trim()||null,message:String(f.get('message')||'').trim(),status:'unread'}),'پیام شما با موفقیت ثبت شد. سپاسگزارم.');
+bindForm('#commentForm','#commentStatus','comments',f=>({name:String(f.get('name')||'').trim(),message:String(f.get('message')||'').trim(),status:'pending'}),'دیدگاه شما ثبت شد و پس از تأیید مدیریت نمایش داده می‌شود.');
+$('#newsletterForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;const btn=form.querySelector('button');const status=$('#newsletterStatus');btn.disabled=true;status.textContent='در حال ثبت…';try{const email=String(new FormData(form).get('email')||'').trim().toLowerCase();const {error}=await db.from('newsletter_subscribers').insert({email,is_active:true});if(error){if(error.code==='23505')throw new Error('این ایمیل قبلاً ثبت شده است.');throw error}status.textContent='عضویت شما با موفقیت ثبت شد.';form.reset()}catch(err){console.error('newsletter',err);status.textContent=err.message==='این ایمیل قبلاً ثبت شده است.'?err.message:'ثبت ایمیل انجام نشد. لطفاً دوباره تلاش کنید.'}finally{btn.disabled=false}});
+const audio=$('#audio');$('#playPause').addEventListener('click',()=>{if(!audio.src)return;if(audio.paused)audio.play().then(()=>$('#playPause').textContent='Ⅱ').catch(()=>{});else{audio.pause();$('#playPause').textContent='▶'}});audio.addEventListener('play',()=>$('#playPause').textContent='Ⅱ');audio.addEventListener('pause',()=>$('#playPause').textContent='▶');audio.addEventListener('timeupdate',()=>{if(audio.duration){$('#seek').value=audio.currentTime/audio.duration*100;$('#playerTime').textContent=fmtTime(audio.currentTime)+' / '+fmtTime(audio.duration)}});audio.addEventListener('loadedmetadata',()=>$('#playerTime').textContent='00:00 / '+fmtTime(audio.duration));$('#seek').addEventListener('input',e=>{if(audio.duration)audio.currentTime=Number(e.target.value)/100*audio.duration});$('#downloadTrack').addEventListener('click',()=>{if(activeSong<0||!songs[activeSong]?.audio_path)return;const a=document.createElement('a');a.href=storageUrl('music',songs[activeSong].audio_path);a.download=(songs[activeSong].slug||'mehdi-sardabi')+'.mp3';a.target='_blank';a.rel='noopener';a.click()});
+$('#menuToggle').addEventListener('click',()=>{const nav=$('#mainNav');const open=nav.classList.toggle('open');$('#menuToggle').setAttribute('aria-expanded',String(open))});$('#mainNav').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{$('#mainNav').classList.remove('open');$('#menuToggle').setAttribute('aria-expanded','false')}));$('#year').textContent=new Date().getFullYear();
+(async()=>{await loadSettings();await Promise.allSettled([loadSongs(),loadVideos(),loadGallery(),loadNews(),loadComments()])})();
 </script>
-
 </body>
 </html>
