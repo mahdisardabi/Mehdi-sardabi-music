@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://mahdi-sardabi-music.netlify.app/sitemap.xml
