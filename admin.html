@@ -91,6 +91,17 @@ input[type=checkbox]{width:auto;accent-color:var(--gold)}
 <div id="tableStatus" class="status">یک بخش را انتخاب کن.</div>
 </div>
 
+<section id="socialPanel" class="panel"><h2>پیوند شبکه‌های اجتماعی</h2><p class="small">نشانی کامل هر شبکه را وارد کن؛ فقط موارد تکمیل‌شده در سایت نمایش داده می‌شوند. برای واتساپ می‌توانی لینک wa.me همراه کد کشور را وارد کنی.</p><div class="grid">
+<div><label for="socialInstagram">اینستاگرام</label><input id="socialInstagram" type="url" placeholder="https://www.instagram.com/your-account/"></div>
+<div><label for="socialX">ایکس (X)</label><input id="socialX" type="url" placeholder="https://x.com/your-account"></div>
+<div><label for="socialFacebook">فیسبوک</label><input id="socialFacebook" type="url" placeholder="https://www.facebook.com/your-page"></div>
+<div><label for="socialWhatsapp">واتساپ</label><input id="socialWhatsapp" type="url" placeholder="https://wa.me/98912xxxxxxx"></div>
+<div><label for="socialTelegram">تلگرام</label><input id="socialTelegram" type="url" placeholder="https://t.me/your-account"></div>
+<div><label for="socialYoutube">یوتیوب</label><input id="socialYoutube" type="url" placeholder="https://www.youtube.com/@your-channel"></div>
+<div><label for="socialSpotify">اسپاتیفای</label><input id="socialSpotify" type="url" placeholder="https://open.spotify.com/artist/..."></div>
+<div><label for="socialWebsite">وب‌سایت دیگر</label><input id="socialWebsite" type="url" placeholder="https://example.com"></div>
+</div><div class="actions"><button id="saveSocialBtn">ذخیره پیوندها</button></div><div id="socialStatus" class="status">پیوندها را وارد و ذخیره کن.</div></section>
+
 <div class="panel">
 <h2>فهرست اطلاعات</h2>
 <div id="records"><p class="small">هنوز اطلاعاتی بارگذاری نشده است.</p></div>
@@ -173,16 +184,7 @@ input[type=checkbox]{width:auto;accent-color:var(--gold)}
 <div id="songStatus" class="status">برای ثبت آهنگ جدید، اطلاعات را وارد کن.</div>
 </section>
 
-<section id="socialPanel" class="panel hidden"><h2>پیوند شبکه‌های اجتماعی</h2><p class="small">نشانی کامل هر شبکه را وارد کن؛ فقط موارد تکمیل‌شده در سایت نمایش داده می‌شوند. برای واتساپ می‌توانی لینک wa.me همراه کد کشور را وارد کنی.</p><div class="grid">
-<div><label for="socialInstagram">اینستاگرام</label><input id="socialInstagram" type="url" placeholder="https://www.instagram.com/your-account/"></div>
-<div><label for="socialX">ایکس (X)</label><input id="socialX" type="url" placeholder="https://x.com/your-account"></div>
-<div><label for="socialFacebook">فیسبوک</label><input id="socialFacebook" type="url" placeholder="https://www.facebook.com/your-page"></div>
-<div><label for="socialWhatsapp">واتساپ</label><input id="socialWhatsapp" type="url" placeholder="https://wa.me/98912xxxxxxx"></div>
-<div><label for="socialTelegram">تلگرام</label><input id="socialTelegram" type="url" placeholder="https://t.me/your-account"></div>
-<div><label for="socialYoutube">یوتیوب</label><input id="socialYoutube" type="url" placeholder="https://www.youtube.com/@your-channel"></div>
-<div><label for="socialSpotify">اسپاتیفای</label><input id="socialSpotify" type="url" placeholder="https://open.spotify.com/artist/..."></div>
-<div><label for="socialWebsite">وب‌سایت دیگر</label><input id="socialWebsite" type="url" placeholder="https://example.com"></div>
-</div><div class="actions"><button id="saveSocialBtn">ذخیره پیوندها</button></div><div id="socialStatus" class="status">پیوندها را وارد و ذخیره کن.</div></section>
+
 <section id="genericPanel" class="panel">
 <h2>مشاهده و ویرایش اطلاعات</h2>
 <p class="small">اطلاعات رکورد انتخاب‌شده به شکل JSON نمایش داده می‌شود. برای ویرایش، مقدار موردنظر را تغییر بده و ذخیره کن.</p>
