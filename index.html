@@ -139,8 +139,8 @@ function renderSocial(){
 async function loadSettings(){const {data,error}=await db.from('site_settings').select('key,value').eq('is_public',true);if(error){console.warn('settings',error.message);return}const s=Object.fromEntries((data||[]).map(x=>[x.key,x.value]));const bio=s.bio??s.about??s.artist_bio;if(typeof bio==='string'&&bio.trim())$('#bioText').textContent=bio;const socials=s.social_links??s.socials??{};if(socials&&typeof socials==='object'){for(const k of Object.keys(SOCIAL_META)){const v=settingValue(socials[k]??s[k]);if(v)socialLinks[k]=v}}renderSocial()}
 function downloadSong(song){
  if(!song?.audio_path)return;const filename=(song.slug||'mehdi-sardabi')+'.mp3';let url;
- if(/^https?:\\/\\//i.test(song.audio_path)){try{const u=new URL(song.audio_path);u.searchParams.set('download',filename);url=u.toString()}catch{url=song.audio_path}}
- else{url=db.storage.from('music').getPublicUrl(String(song.audio_path).replace(/^\\/+/,''),{download:filename}).data.publicUrl}
+ if(/^https?:\/\//i.test(song.audio_path)){try{const u=new URL(song.audio_path);u.searchParams.set('download',filename);url=u.toString()}catch{url=song.audio_path}}
+ else{url=db.storage.from('music').getPublicUrl(String(song.audio_path).replace(/^\/+/,''),{download:filename}).data.publicUrl}
  const a=document.createElement('a');a.href=url;a.download=filename;a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();a.remove();
 }
 function setPlayer(song,index){activeSong=index;const path=storageUrl('music',song.audio_path);const cover=storageUrl('covers',song.cover_path);$('#playerTitle').textContent=song.title||'بدون عنوان';$('#playerSub').textContent=song.credits||'مهدی سردابی';$('#playerCover').src=cover||'https://itlmfuxdrvfjtzyvsydj.supabase.co/storage/v1/object/public/gallery/761206643_1796985569409886.jpeg';$('#audio').src=path||'';$('#seek').value=0;$('#playerTime').textContent='00:00 / 00:00';$('#playPause').textContent='▶';if(path)$('#audio').play().then(()=>$('#playPause').textContent='Ⅱ').catch(()=>{});}
