@@ -173,6 +173,16 @@ input[type=checkbox]{width:auto;accent-color:var(--gold)}
 <div id="songStatus" class="status">برای ثبت آهنگ جدید، اطلاعات را وارد کن.</div>
 </section>
 
+<section id="socialPanel" class="panel hidden"><h2>پیوند شبکه‌های اجتماعی</h2><p class="small">نشانی کامل هر شبکه را وارد کن؛ فقط موارد تکمیل‌شده در سایت نمایش داده می‌شوند. برای واتساپ می‌توانی لینک wa.me همراه کد کشور را وارد کنی.</p><div class="grid">
+<div><label for="socialInstagram">اینستاگرام</label><input id="socialInstagram" type="url" placeholder="https://www.instagram.com/your-account/"></div>
+<div><label for="socialX">ایکس (X)</label><input id="socialX" type="url" placeholder="https://x.com/your-account"></div>
+<div><label for="socialFacebook">فیسبوک</label><input id="socialFacebook" type="url" placeholder="https://www.facebook.com/your-page"></div>
+<div><label for="socialWhatsapp">واتساپ</label><input id="socialWhatsapp" type="url" placeholder="https://wa.me/98912xxxxxxx"></div>
+<div><label for="socialTelegram">تلگرام</label><input id="socialTelegram" type="url" placeholder="https://t.me/your-account"></div>
+<div><label for="socialYoutube">یوتیوب</label><input id="socialYoutube" type="url" placeholder="https://www.youtube.com/@your-channel"></div>
+<div><label for="socialSpotify">اسپاتیفای</label><input id="socialSpotify" type="url" placeholder="https://open.spotify.com/artist/..."></div>
+<div><label for="socialWebsite">وب‌سایت دیگر</label><input id="socialWebsite" type="url" placeholder="https://example.com"></div>
+</div><div class="actions"><button id="saveSocialBtn">ذخیره پیوندها</button></div><div id="socialStatus" class="status">پیوندها را وارد و ذخیره کن.</div></section>
 <section id="genericPanel" class="panel">
 <h2>مشاهده و ویرایش اطلاعات</h2>
 <p class="small">اطلاعات رکورد انتخاب‌شده به شکل JSON نمایش داده می‌شود. برای ویرایش، مقدار موردنظر را تغییر بده و ذخیره کن.</p>
@@ -295,9 +305,10 @@ if(categories.some(c=>c.id===previous))select.value=previous;
 function isSongTable(){return $('table').value==='songs';}
 
 function updatePanels(){
-const songs=isSongTable();
+const songs=isSongTable(),settings=$('table').value==='site_settings';
 $('songPanel').classList.toggle('hidden',!songs);
-$('genericPanel').classList.toggle('hidden',songs);
+$('genericPanel').classList.toggle('hidden',songs||settings);
+$('socialPanel').classList.toggle('hidden',!settings);
 }
 
 async function loadRecords(){
@@ -319,9 +330,24 @@ return;
 }
 currentRows=data||[];
 renderRecords();
+if(currentTable==='site_settings')await loadSocialSettings();
 status('tableStatus','تعداد رکوردهای دریافت‌شده: '+currentRows.length);
 }
 
+const SOCIAL_KEYS=['instagram','x','facebook','whatsapp','telegram','youtube','spotify','website'];
+async function loadSocialSettings(){
+ const {data,error}=await db.from('site_settings').select('key,value').eq('key','social_links').maybeSingle();
+ if(error){status('socialStatus','خواندن پیوندها ناموفق بود: '+error.message);return;}
+ const links=data?.value&&typeof data.value==='object'?data.value:{};
+ for(const key of SOCIAL_KEYS){const field=$('social'+key.charAt(0).toUpperCase()+key.slice(1));if(field)field.value=typeof links[key]==='string'?links[key]:'';}
+}
+async function saveSocialSettings(){
+ const links={};
+ for(const key of SOCIAL_KEYS){const field=$('social'+key.charAt(0).toUpperCase()+key.slice(1)),value=field.value.trim();if(value&&!/^https?:\\/\\//i.test(value)){status('socialStatus','نشانی واردشده برای '+key+' باید با https:// یا http:// شروع شود.');return;}if(value)links[key]=value;}
+ $('saveSocialBtn').disabled=true;status('socialStatus','در حال ذخیره پیوندها...');
+ try{const record={key:'social_links',value:links,is_public:true,updated_at:new Date().toISOString()};const {data:existing,error:readError}=await db.from('site_settings').select('key').eq('key','social_links').maybeSingle();if(readError)throw readError;const result=existing?await db.from('site_settings').update(record).eq('key','social_links'):await db.from('site_settings').insert(record);if(result.error)throw result.error;status('socialStatus','پیوندهای شبکه‌های اجتماعی ذخیره شد.');await loadRecords();}
+ catch(e){status('socialStatus','ذخیره پیوندها ناموفق بود: '+e.message);}finally{$('saveSocialBtn').disabled=false;}
+}
 function renderRecords(){
 const term=$('search').value.trim().toLowerCase();
 const container=$('records');
@@ -587,6 +613,7 @@ renderRecords();
 $('uploadBtn').addEventListener('click',uploadFile);
 $('table').addEventListener('change',loadRecords);
 $('search').addEventListener('input',renderRecords);
+$('saveSocialBtn').addEventListener('click',saveSocialSettings);
 $('saveSongBtn').addEventListener('click',saveSong);
 $('newSongBtn').addEventListener('click',newRecord);
 $('deleteSongBtn').addEventListener('click',deleteSong);
