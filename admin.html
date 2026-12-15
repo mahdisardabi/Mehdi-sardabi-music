@@ -308,7 +308,7 @@ function updatePanels(){
 const songs=isSongTable(),settings=$('table').value==='site_settings';
 $('songPanel').classList.toggle('hidden',!songs);
 $('genericPanel').classList.toggle('hidden',songs||settings);
-$('socialPanel').classList.toggle('hidden',!settings);
+$('socialPanel').classList.remove('hidden');
 }
 
 async function loadRecords(){
@@ -330,7 +330,7 @@ return;
 }
 currentRows=data||[];
 renderRecords();
-if(currentTable==='site_settings')await loadSocialSettings();
+await loadSocialSettings();
 status('tableStatus','تعداد رکوردهای دریافت‌شده: '+currentRows.length);
 }
 
