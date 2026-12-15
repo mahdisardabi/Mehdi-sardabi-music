@@ -143,7 +143,19 @@ function downloadSong(song){
  else{url=db.storage.from('music').getPublicUrl(String(song.audio_path).replace(/^\/+/,''),{download:filename}).data.publicUrl}
  const a=document.createElement('a');a.href=url;a.download=filename;a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();a.remove();
 }
-function setPlayer(song,index){activeSong=index;const path=storageUrl('music',song.audio_path);const cover=storageUrl('covers',song.cover_path);$('#playerTitle').textContent=song.title||'بدون عنوان';$('#playerSub').textContent=song.credits||'مهدی سردابی';$('#playerCover').src=cover||'https://itlmfuxdrvfjtzyvsydj.supabase.co/storage/v1/object/public/gallery/761206643_1796985569409886.jpeg';$('#audio').src=path||'';$('#seek').value=0;$('#playerTime').textContent='00:00 / 00:00';$('#playPause').textContent='▶';if(path)$('#audio').play().then(()=>$('#playPause').textContent='Ⅱ').catch(()=>{});}
+function setPlayer(song,index){
+ activeSong=index;const path=storageUrl('music',song.audio_path),cover=storageUrl('covers',song.cover_path);
+ $('#playerTitle').textContent=song.title||'بدون عنوان';$('#playerSub').textContent=song.credits||'مهدی سردابی';
+ $('#playerCover').src=cover||'https://itlmfuxdrvfjtzyvsydj.supabase.co/storage/v1/object/public/gallery/761206643_1796985569409886.jpeg';
+ $('#audio').src=path||'';$('#seek').value=0;$('#playerTime').textContent='00:00 / 00:00';$('#playPause').textContent='▶';
+ const seoTitle=song.seo_title||((song.title||'آهنگ')+' | مهدی سردابی');
+ const seoDescription=song.seo_description||song.description||'شنیدن و دریافت آهنگ '+(song.title||'')+' از مهدی سردابی.';
+ document.title=seoTitle;
+ const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=seoDescription;
+ const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.content=seoTitle;
+ const ogDesc=document.querySelector('meta[property="og:description"]');if(ogDesc)ogDesc.content=seoDescription;
+ if(path)$('#audio').play().then(()=>$('#playPause').textContent='Ⅱ').catch(()=>{});
+}
 function fmtTime(n){if(!Number.isFinite(n))return'00:00';return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(Math.floor(n%60)).padStart(2,'0')}`}
 async function loadSongs(){
  const {data,error}=await db.from('songs').select('id,title,slug,description,lyrics,audio_path,cover_path,release_date,credits,duration_seconds,category_id,seo_title,seo_description').eq('is_published',true).order('release_date',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false});
