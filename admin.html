@@ -343,7 +343,7 @@ async function loadSocialSettings(){
 }
 async function saveSocialSettings(){
  const links={};
- for(const key of SOCIAL_KEYS){const field=$('social'+key.charAt(0).toUpperCase()+key.slice(1)),value=field.value.trim();if(value&&!/^https?:\\/\\//i.test(value)){status('socialStatus','نشانی واردشده برای '+key+' باید با https:// یا http:// شروع شود.');return;}if(value)links[key]=value;}
+ for(const key of SOCIAL_KEYS){const field=$('social'+key.charAt(0).toUpperCase()+key.slice(1)),value=field.value.trim();if(value&&!/^https?:\/\//i.test(value)){status('socialStatus','نشانی واردشده برای '+key+' باید با https:// یا http:// شروع شود.');return;}if(value)links[key]=value;}
  $('saveSocialBtn').disabled=true;status('socialStatus','در حال ذخیره پیوندها...');
  try{const record={key:'social_links',value:links,is_public:true,updated_at:new Date().toISOString()};const {data:existing,error:readError}=await db.from('site_settings').select('key').eq('key','social_links').maybeSingle();if(readError)throw readError;const result=existing?await db.from('site_settings').update(record).eq('key','social_links'):await db.from('site_settings').insert(record);if(result.error)throw result.error;status('socialStatus','پیوندهای شبکه‌های اجتماعی ذخیره شد.');await loadRecords();}
  catch(e){status('socialStatus','ذخیره پیوندها ناموفق بود: '+e.message);}finally{$('saveSocialBtn').disabled=false;}
