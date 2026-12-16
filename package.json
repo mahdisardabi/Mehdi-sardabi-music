@@ -1,0 +1,9 @@
+{
+  "name": "mehdi-sardabi-music-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/generate-seo-pages.mjs"
+  }
+}
