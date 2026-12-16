@@ -54,39 +54,24 @@
   position:relative;
   isolation:isolate;
   overflow:hidden;
-  background:#08090b;
+  background-color:#050505;
+  background-image:url('/paisley-background.jpg?v=1');
+  background-repeat:repeat-y;
+  background-position:center top;
+  background-size:100% auto;
 }
-.stage-world::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  background:
-    radial-gradient(ellipse 78% 15% at 50% 0%,rgba(255,198,120,.34),transparent 82%),
-    radial-gradient(ellipse 42% 23% at 8% 8%,rgba(219,157,83,.20),transparent 78%),
-    radial-gradient(ellipse 42% 23% at 92% 8%,rgba(219,157,83,.20),transparent 78%),
-    linear-gradient(112deg,transparent 0%,rgba(230,174,103,.025) 15%,rgba(255,204,133,.13) 21%,rgba(230,174,103,.035) 29%,transparent 40%),
-    linear-gradient(248deg,transparent 0%,rgba(230,174,103,.025) 15%,rgba(255,204,133,.12) 22%,rgba(230,174,103,.03) 30%,transparent 41%),
-    radial-gradient(ellipse 58% 18% at 50% 37%,rgba(173,133,91,.10),transparent 85%),
-    radial-gradient(ellipse 55% 20% at 50% 72%,rgba(116,130,143,.075),transparent 86%),
-    linear-gradient(180deg,#101011 0%,#090a0c 46%,#08090b 100%);
-}
-.stage-world::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  opacity:.72;
-  background:
-    radial-gradient(ellipse 75% 7% at 50% 0%,rgba(255,220,170,.15),transparent 78%),
-    radial-gradient(ellipse 34% 9% at 0% 26%,rgba(228,173,111,.10),transparent 82%),
-    radial-gradient(ellipse 34% 9% at 100% 54%,rgba(228,173,111,.09),transparent 82%);
-}
+.stage-world::before,.stage-world::after{content:none;}
 .stage-world>main,.stage-world>footer{position:relative;z-index:1;}
 .stage-world>main>.section{background-color:transparent!important;}
-.stage-world footer{background:linear-gradient(180deg,rgba(8,9,11,.05),rgba(0,0,0,.42));}
+.stage-world footer{background:rgba(0,0,0,.24);}
+.song-cover{
+  display:block;
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:contain;
+  padding:12px;
+  background:rgba(0,0,0,.42);
+}
 </style>
 <script type="application/ld+json">
 {
@@ -214,7 +199,7 @@ async function loadSongs(){
  if(!songs.length){$('#songGrid').innerHTML='';setSectionVisibility('music',false);return}setSectionVisibility('music',true)
  $('#songGrid').innerHTML=songs.map((s,i)=>{
   const hasAudio=!!s.audio_path,meta=[s.slug?'شناسه: '+s.slug:'',s.release_date?'انتشار: '+s.release_date:'',s.duration_seconds!==null&&s.duration_seconds!==undefined?'مدت: '+fmtTime(s.duration_seconds):'',s.category_id?(categoryNames[s.category_id]||'دسته‌بندی ثبت‌شده'):'بدون دسته‌بندی'].filter(Boolean);
-  return `<article class="card"><img class="card-media" src="${escapeHTML(storageUrl('covers',s.cover_path)||'https://mahdi-sardabi-music.netlify.app/997796278_1796820183981463.jpeg')}" alt="جلد ${escapeHTML(s.title)}" loading="lazy"><div class="card-body"><span class="tag">اثر منتشرشده</span><h3>${escapeHTML(s.title)}</h3><p>${escapeHTML(s.description||'')}</p><div class="song-meta">${meta.map(x=>`<span>${escapeHTML(x)}</span>`).join('')}</div>${s.credits?`<p class="song-credits">عوامل تولید: ${escapeHTML(s.credits)}</p>`:''}<div class="song-actions"><button class="small-btn" data-play="${i}" ${hasAudio?'':'disabled'}>${hasAudio?'▶ شنیدن':'فایل صوتی ثبت نشده'}</button><button class="small-btn download-btn" data-download="${i}" ${hasAudio?'':'disabled'}>↓ دانلود آهنگ</button></div>${s.lyrics?`<details class="song-details"><summary>مشاهده متن کامل ترانه</summary><div class="song-lyrics">${escapeHTML(s.lyrics)}</div></details>`:''}</div></article>`;
+  return `<article class="card"><img class="song-cover" src="${escapeHTML(storageUrl('covers',s.cover_path)||'https://mahdi-sardabi-music.netlify.app/997796278_1796820183981463.jpeg')}" alt="جلد ${escapeHTML(s.title)}" loading="lazy"><div class="card-body"><span class="tag">اثر منتشرشده</span><h3>${escapeHTML(s.title)}</h3><p>${escapeHTML(s.description||'')}</p><div class="song-meta">${meta.map(x=>`<span>${escapeHTML(x)}</span>`).join('')}</div>${s.credits?`<p class="song-credits">عوامل تولید: ${escapeHTML(s.credits)}</p>`:''}<div class="song-actions"><button class="small-btn" data-play="${i}" ${hasAudio?'':'disabled'}>${hasAudio?'▶ شنیدن':'فایل صوتی ثبت نشده'}</button><button class="small-btn download-btn" data-download="${i}" ${hasAudio?'':'disabled'}>↓ دانلود آهنگ</button></div>${s.lyrics?`<details class="song-details"><summary>مشاهده متن کامل ترانه</summary><div class="song-lyrics">${escapeHTML(s.lyrics)}</div></details>`:''}</div></article>`;
  }).join('');
  $('#songGrid').querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>setPlayer(songs[Number(b.dataset.play)],Number(b.dataset.play))));
  $('#songGrid').querySelectorAll('[data-download]').forEach(b=>b.addEventListener('click',()=>downloadSong(songs[Number(b.dataset.download)])));
