@@ -203,6 +203,21 @@
   .wrap{width:min(1240px,calc(100% - 80px))}
 }
 
+
+/* Single continuous Paisley wallpaper: one fixed artwork beneath every page layer.
+   Keep the approved Hafez hero and the About artwork above it, unchanged. */
+html,body{min-height:100%;background-color:#050505}
+body{
+  background-image:url('/paisley-background.jpg?v=1');
+  background-repeat:no-repeat;
+  background-position:center top;
+  background-size:100% auto;
+  background-attachment:fixed;
+}
+.hero,.about-section,.stage-world{
+  background-color:transparent!important;
+  background-image:none!important;
+}
 </style>
 <script type="application/ld+json">
 {
