@@ -49,11 +49,44 @@
 .about-section{padding-top:58px}.about-art-wrap{position:relative;width:100%;overflow:hidden;border-radius:4px;background:#292a2b;box-shadow:0 24px 60px rgba(0,0,0,.34)}.about-board{display:block;width:100%;height:auto;object-fit:contain}.about-portrait{position:absolute;top:5%;right:5%;width:23%;height:88%;object-fit:cover;object-position:center 24%;border:0;border-radius:0;box-shadow:0 18px 35px rgba(0,0,0,.45),18px 12px 30px rgba(0,0,0,.22);filter:drop-shadow(0 5px 12px rgba(0,0,0,.25))}.about-section .profile-copy{max-width:760px;margin:34px auto 0;text-align:center}.about-section .profile-copy p{margin-inline:auto}.portrait-frame{display:none}
 @media(max-width:640px){.about-section{padding-top:42px}.about-art-wrap{border-radius:3px}.about-portrait{top:5%;right:4%;width:25%;height:88%;object-position:center 24%;box-shadow:0 10px 20px rgba(0,0,0,.4)}}
 .song-meta{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0;color:var(--muted);font-size:.8rem}.song-meta span{border:1px solid var(--line);border-radius:999px;padding:3px 9px}.song-credits{margin-top:12px!important;color:var(--gold2)!important}.song-details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.song-details summary{cursor:pointer;color:var(--gold2);font-size:.9rem}.song-lyrics{white-space:pre-wrap;line-height:2.15;color:var(--cream);margin:12px 0 4px;font-size:.93rem}.song-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.song-actions .small-btn{flex:1;min-width:112px}.download-btn{background:var(--gold);color:#17130d;border-color:var(--gold);font-weight:700}.social-section{background:linear-gradient(180deg,rgba(201,166,107,.055),transparent)}.social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.social-card{display:flex;align-items:center;justify-content:center;gap:12px;min-height:76px;padding:16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#211f1b,#171716);color:var(--cream);transition:.2s}.social-card:hover{transform:translateY(-3px);border-color:var(--gold);background:#29241b}.social-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(201,166,107,.14);color:var(--gold2);font-weight:800;font-family:Arial,sans-serif;font-size:1.1rem}.social-card.whatsapp .social-mark{background:#173b2c;color:#9be0b4}.social-card.instagram .social-mark{background:#3c263b;color:#f0b6df}.social-card.facebook .social-mark{background:#1e3152;color:#b9d2ff}.social-card.x .social-mark{background:#303030;color:#fff}@media(max-width:640px){.social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.song-actions .small-btn{min-width:0}.song-meta{gap:5px}}
-/* Continuous cinematic stage atmosphere: starts at page three and runs through the footer. */
-.stage-world{position:relative;isolation:isolate;overflow:hidden;background:#080909;}
-.stage-world::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 48% 19% at 50% 0%,rgba(218,166,91,.19),transparent 78%),radial-gradient(ellipse 30% 17% at 0% 12%,rgba(190,132,67,.105),transparent 78%),radial-gradient(ellipse 32% 20% at 100% 35%,rgba(190,132,67,.085),transparent 80%),radial-gradient(ellipse 48% 25% at 50% 72%,rgba(92,105,117,.045),transparent 82%),linear-gradient(180deg,#0b0b0b 0%,#090a0b 38%,#080909 100%);}
-.stage-world::after{content:"";position:absolute;inset:0 0 auto;height:min(780px,72vh);z-index:-1;pointer-events:none;opacity:.3;background:linear-gradient(112deg,transparent 0%,rgba(218,166,91,.035) 35%,transparent 48%),linear-gradient(248deg,transparent 0%,rgba(218,166,91,.045) 42%,transparent 56%),radial-gradient(ellipse at 50% 0%,rgba(238,193,122,.11),transparent 62%);mask-image:linear-gradient(to bottom,#000 0%,transparent 100%);}
-.stage-world footer{position:relative;background:linear-gradient(180deg,transparent,rgba(0,0,0,.24));}
+/* Cinematic stage lighting — continuous from the music section through the footer. */
+.stage-world{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#08090b;
+}
+.stage-world::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 78% 15% at 50% 0%,rgba(255,198,120,.34),transparent 82%),
+    radial-gradient(ellipse 42% 23% at 8% 8%,rgba(219,157,83,.20),transparent 78%),
+    radial-gradient(ellipse 42% 23% at 92% 8%,rgba(219,157,83,.20),transparent 78%),
+    linear-gradient(112deg,transparent 0%,rgba(230,174,103,.025) 15%,rgba(255,204,133,.13) 21%,rgba(230,174,103,.035) 29%,transparent 40%),
+    linear-gradient(248deg,transparent 0%,rgba(230,174,103,.025) 15%,rgba(255,204,133,.12) 22%,rgba(230,174,103,.03) 30%,transparent 41%),
+    radial-gradient(ellipse 58% 18% at 50% 37%,rgba(173,133,91,.10),transparent 85%),
+    radial-gradient(ellipse 55% 20% at 50% 72%,rgba(116,130,143,.075),transparent 86%),
+    linear-gradient(180deg,#101011 0%,#090a0c 46%,#08090b 100%);
+}
+.stage-world::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.72;
+  background:
+    radial-gradient(ellipse 75% 7% at 50% 0%,rgba(255,220,170,.15),transparent 78%),
+    radial-gradient(ellipse 34% 9% at 0% 26%,rgba(228,173,111,.10),transparent 82%),
+    radial-gradient(ellipse 34% 9% at 100% 54%,rgba(228,173,111,.09),transparent 82%);
+}
+.stage-world>main,.stage-world>footer{position:relative;z-index:1;}
+.stage-world>main>.section{background-color:transparent!important;}
+.stage-world footer{background:linear-gradient(180deg,rgba(8,9,11,.05),rgba(0,0,0,.42));}
 </style>
 <script type="application/ld+json">
 {
