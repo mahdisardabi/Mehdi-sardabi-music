@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="640" viewBox="0 0 480 640">
+<defs>
+ <linearGradient id="bg" x2="0.9" y2="1"><stop stop-color="#211713"/><stop offset=".52" stop-color="#0d0b0a"/><stop offset="1" stop-color="#251713"/></linearGradient>
+ <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6f4928"/><stop offset=".45" stop-color="#d0a76a"/><stop offset="1" stop-color="#80552e"/></linearGradient>
+ <linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4c1e24"/><stop offset="1" stop-color="#9b5948"/></linearGradient>
+ <g id="boteh" fill="none" stroke="url(#g)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M0 148 C-78 102 -108 22 -70 -55 C-42 -111 22 -139 72 -103 C117 -70 103 -12 64 12 C35 30 8 15 16 -9 C21 -26 43 -33 57 -17 C46 -45 12 -52 -12 -27 C-43 5 -19 53 18 61 C70 72 119 23 112 -39 C105 -110 34 -153 -39 -130 C-132 -101 -163 8 -127 104 C-102 169 -43 208 0 235 C43 208 102 169 127 104"/>
+  <path d="M0 174 C-57 128 -77 71 -52 20 C-32 -22 14 -56 51 -33 C79 -15 73 22 47 35 C28 44 12 30 18 13"/>
+  <path d="M0 137 C-31 104 -38 66 -16 39 C1 18 27 20 38 39 C47 56 36 73 19 75"/>
+  <path d="M-91 95 C-58 87 -37 65 -29 36 M-112 58 C-78 52 -57 31 -51 2"/>
+  <path d="M0 235 C-8 255 -7 270 0 286 C7 270 8 255 0 235"/>
+  <path d="M-55 174 Q-15 145 0 119 Q15 145 55 174"/>
+ </g>
+ <g id="flower" fill="none" stroke="url(#g)" stroke-width="2">
+  <circle r="23"/><circle r="8"/>
+  <path d="M0-52 C23-35 22-15 0-7 C-22-15-23-35 0-52Z M52 0 C35 23 15 22 7 0 C15-22 35-23 52 0Z M0 52 C-23 35-22 15 0 7 C22 15 23 35 0 52Z M-52 0 C-35-23-15-22-7 0 C-15 22-35 23-52 0Z"/>
+  <path d="M-37-37Q0-22 37-37Q22 0 37 37Q0 22-37 37Q-22 0-37-37Z"/>
+ </g>
+</defs>
+<rect width="480" height="640" fill="url(#bg)"/>
+<g opacity=".95">
+ <use href="#boteh" transform="translate(120 142) rotate(-35) scale(.66)"/>
+ <use href="#boteh" transform="translate(360 480) rotate(145) scale(.66)"/>
+ <use href="#boteh" transform="translate(365 130) rotate(35) scale(.42)"/>
+ <use href="#boteh" transform="translate(115 510) rotate(215) scale(.42)"/>
+ <use href="#flower" transform="translate(240 320) scale(1.05)"/>
+ <use href="#flower" transform="translate(240 20) scale(.42)"/>
+ <use href="#flower" transform="translate(240 620) scale(.42)"/>
+</g>
+<g fill="url(#r)" stroke="#c49a5b" stroke-width="1.5" opacity=".9">
+ <path d="M240 180 C205 217 211 253 240 274 C269 253 275 217 240 180Z"/>
+ <path d="M240 460 C205 423 211 387 240 366 C269 387 275 423 240 460Z"/>
+ <path d="M100 320 C137 285 173 291 194 320 C173 349 137 355 100 320Z"/>
+ <path d="M380 320 C343 285 307 291 286 320 C307 349 343 355 380 320Z"/>
+</g>
+<g fill="none" stroke="#c59b60" stroke-opacity=".62" stroke-width="1.2">
+ <path d="M0 0Q120 70 240 0Q360 70 480 0 M0 640Q120 570 240 640Q360 570 480 640"/>
+ <path d="M0 160Q80 210 160 160T320 160T480 160 M0 480Q80 430 160 480T320 480T480 480"/>
+ <circle cx="240" cy="320" r="118" stroke-dasharray="3 9"/>
+</g>
+</svg>
