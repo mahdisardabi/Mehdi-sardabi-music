@@ -72,6 +72,80 @@
   padding:12px;
   background:rgba(0,0,0,.42);
 }
+
+/* The approved Paisley artwork also remains as the lowest background layer
+   beneath the original first- and second-page artwork. */
+.hero,.about-section{
+  background-color:#050505;
+  background-image:url('/paisley-background.jpg?v=1');
+  background-repeat:repeat-y;
+  background-position:center top;
+  background-size:100% auto;
+}
+/* Keep every archive heading, description and empty/error state in the
+   artwork's black reading area; retain the artwork as the page background. */
+.stage-world .section-head{
+  position:relative;
+  z-index:1;
+  padding:20px 24px;
+  margin:0 0 26px;
+  background:rgba(3,3,3,.97);
+  border:1px solid rgba(201,166,107,.2);
+  border-radius:14px;
+}
+.stage-world .section-head h2,
+.stage-world .section-head p,
+.stage-world .card h3,
+.stage-world .card p,
+.stage-world .card-body,
+.stage-world .gallery-item p,
+.stage-world .empty{
+  color:#d8bd8d;
+}
+.stage-world .section-head .eyebrow,
+.stage-world .tag,
+.stage-world .song-details summary,
+.stage-world .song-credits{
+  color:#e4c995!important;
+}
+.stage-world .section-head h2,
+.stage-world .card h3{
+  color:#e8cf9f;
+}
+.stage-world .section-head p,
+.stage-world .card p,
+.stage-world .gallery-item p{
+  color:#c9ad7d;
+}
+.stage-world .cards,
+.stage-world .social-grid,
+.stage-world .gallery-grid,
+.stage-world .news-grid{
+  position:relative;
+  z-index:1;
+}
+.stage-world .empty{
+  background:rgba(3,3,3,.97);
+  border-color:rgba(201,166,107,.3);
+  padding:28px;
+}
+.stage-world .card{
+  background:rgba(5,5,5,.97);
+  border-color:rgba(201,166,107,.26);
+}
+.stage-world .social-card{
+  color:#e4c995;
+  background:rgba(5,5,5,.97);
+  border-color:rgba(201,166,107,.26);
+}
+.stage-world .gallery-item{
+  background:rgba(5,5,5,.97);
+  border-color:rgba(201,166,107,.26);
+}
+@media(max-width:640px){
+  .stage-world .section-head{padding:16px 14px;margin-bottom:20px}
+}
+
 </style>
 <script type="application/ld+json">
 {
