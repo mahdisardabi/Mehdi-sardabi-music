@@ -146,6 +146,63 @@
   .stage-world .section-head{padding:16px 14px;margin-bottom:20px}
 }
 
+
+/* Desktop layout: preserve the exact document order and original artwork proportions. */
+@media(min-width:901px){
+  html,body{overflow-x:hidden}
+  .wrap{width:min(1180px,calc(100% - 56px))}
+  .hero-art{
+    display:block;
+    width:100%;
+    height:auto;
+    max-height:none;
+    object-fit:contain;
+    object-position:center top;
+  }
+  .topbar{
+    padding:clamp(14px,2.2vw,30px) clamp(22px,4vw,58px);
+    gap:clamp(14px,2vw,28px);
+  }
+  .nav{
+    flex:0 1 auto;
+    flex-wrap:nowrap;
+    gap:clamp(9px,1.45vw,21px);
+    white-space:nowrap;
+  }
+  .nav a{white-space:nowrap}
+  .player{
+    grid-template-columns:76px minmax(170px,1fr) auto minmax(160px,1.4fr) auto;
+    min-width:0;
+  }
+  .profile-grid{
+    grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);
+    align-items:center;
+  }
+  .cards,.news-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:stretch;
+  }
+  .gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .contact-grid{grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr)}
+  .card,.gallery-item,.social-card{min-width:0}
+  .card-media,.video-frame,.song-cover{max-width:100%}
+  .section-head,.cards,.news-grid,.gallery-grid,.contact-grid,.profile-grid{
+    direction:rtl;
+  }
+  /* Grid auto-placement follows HTML order; no visual reordering on desktop. */
+  .cards>*,.news-grid>*,.gallery-grid>*,.social-grid>*{order:initial}
+}
+@media(min-width:901px) and (max-width:1100px){
+  .topSocial{display:none}
+  .topbar{gap:14px}
+  .nav{gap:10px;font-size:.82rem}
+  .brand{font-size:1.12rem}
+}
+@media(min-width:1600px){
+  .hero-art{width:min(100%,1600px)}
+  .wrap{width:min(1240px,calc(100% - 80px))}
+}
+
 </style>
 <script type="application/ld+json">
 {
