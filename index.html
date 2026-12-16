@@ -23,9 +23,9 @@
 <meta property="og:title" content="مهدی سردابی | وب‌سایت رسمی">
 <meta property="og:description" content="موسیقی، احساس و روایت">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://itlmfuxdrvfjtzyvsydj.supabase.co/storage/v1/object/public/gallery/761206643_1796985569409886.jpeg">
+<meta property="og:image" content="https://mahdi-sardabi-music.netlify.app/997796278_1796820183981463.jpeg">
 <meta property="og:image:alt" content="وب‌سایت رسمی مهدی سردابی">
-<meta name="twitter:image" content="https://itlmfuxdrvfjtzyvsydj.supabase.co/storage/v1/object/public/gallery/761206643_1796985569409886.jpeg">
+<meta name="twitter:image" content="https://mahdi-sardabi-music.netlify.app/997796278_1796820183981463.jpeg">
 <title>مهدی سردابی | وب‌سایت رسمی موسیقی و آثار</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,7 +58,7 @@
       "@id": "https://mahdi-sardabi-music.netlify.app/#artist",
       "name": "مهدی سردابی",
       "url": "https://mahdi-sardabi-music.netlify.app/",
-      "image": "https://itlmfuxdrvfjtzyvsydj.supabase.co/storage/v1/object/public/gallery/761206643_1796985569409886.jpeg",
+      "image": "https://mahdi-sardabi-music.netlify.app/997796278_1796820183981463.jpeg",
       "description": "ترانه‌سرا، تهیه‌کننده و تنظیم‌کننده موسیقی. پردازش و تولید صدای هوشمند در آثار مشخص، با الهام از ویژگی‌های صوتی مهدی سردابی و با استفاده از هوش مصنوعی انجام می‌شود.",
       "jobTitle": ["ترانه‌سرا", "تهیه‌کننده موسیقی", "تنظیم‌کننده موسیقی"]
     },
@@ -76,7 +76,7 @@
 </head>
 <body>
 <header class="hero" id="home">
-  <img class="hero-art" src="https://itlmfuxdrvfjtzyvsydj.supabase.co/storage/v1/object/public/gallery/761206643_1796985569409886.jpeg" alt="اثر هنری حافظ با شعر چو رسی به طور سینا، ارنی بگو و بگذر؛ تو جواب دوست بشنو، نه جواب لن ترانی" fetchpriority="high" decoding="async">
+  <img class="hero-art" src="https://mahdi-sardabi-music.netlify.app/997796278_1796820183981463.jpeg" alt="اثر هنری حافظ با شعر چو رسی به طور سینا، ارنی بگو و بگذر؛ تو جواب دوست بشنو، نه جواب لن ترانی" fetchpriority="high" decoding="async">
   <div class="hero-shade"></div>
   <div class="topbar">
     <a class="brand" href="#home">مهدی سردابی<small>OFFICIAL MUSIC</small></a>
@@ -90,7 +90,7 @@
 <main>
 <div class="wrap">
   <section class="player" aria-label="پخش‌کننده موسیقی">
-    <img class="player-cover" id="playerCover" src="https://itlmfuxdrvfjtzyvsydj.supabase.co/storage/v1/object/public/gallery/761206643_1796985569409886.jpeg" alt="جلد اثر">
+    <img class="player-cover" id="playerCover" src="https://mahdi-sardabi-music.netlify.app/997796278_1796820183981463.jpeg" alt="جلد اثر">
     <div><div class="player-title" id="playerTitle">به آثار مهدی سردابی خوش آمدید</div><div class="player-sub" id="playerSub">برای شنیدن، یک آهنگ را انتخاب کنید</div></div>
     <div class="player-controls"><button class="round" id="playPause" aria-label="پخش یا توقف">▶</button></div>
     <div class="trackline"><input id="seek" type="range" min="0" max="100" value="0" aria-label="موقعیت پخش"><span class="time" id="playerTime">00:00 / 00:00</span></div>
@@ -151,7 +151,7 @@ function downloadSong(song){
 function setPlayer(song,index){
  activeSong=index;const path=storageUrl('music',song.audio_path),cover=storageUrl('covers',song.cover_path);
  $('#playerTitle').textContent=song.title||'بدون عنوان';$('#playerSub').textContent=song.credits||'مهدی سردابی';
- $('#playerCover').src=cover||'https://itlmfuxdrvfjtzyvsydj.supabase.co/storage/v1/object/public/gallery/761206643_1796985569409886.jpeg';
+ $('#playerCover').src=cover||'https://mahdi-sardabi-music.netlify.app/997796278_1796820183981463.jpeg';
  $('#audio').src=path||'';$('#seek').value=0;$('#playerTime').textContent='00:00 / 00:00';$('#playPause').textContent='▶';
  const seoTitle=song.seo_title||((song.title||'آهنگ')+' | مهدی سردابی');
  const seoDescription=song.seo_description||song.description||'شنیدن و دریافت آهنگ '+(song.title||'')+' از مهدی سردابی.';
@@ -169,7 +169,7 @@ async function loadSongs(){
  if(!songs.length){$('#songGrid').innerHTML='<div class="empty">هنوز اثری برای انتشار ثبت نشده است.</div>';return}
  $('#songGrid').innerHTML=songs.map((s,i)=>{
   const hasAudio=!!s.audio_path,meta=[s.slug?'شناسه: '+s.slug:'',s.release_date?'انتشار: '+s.release_date:'',s.duration_seconds!==null&&s.duration_seconds!==undefined?'مدت: '+fmtTime(s.duration_seconds):'',s.category_id?(categoryNames[s.category_id]||'دسته‌بندی ثبت‌شده'):'بدون دسته‌بندی'].filter(Boolean);
-  return `<article class="card"><img class="card-media" src="${escapeHTML(storageUrl('covers',s.cover_path)||'https://itlmfuxdrvfjtzyvsydj.supabase.co/storage/v1/object/public/gallery/761206643_1796985569409886.jpeg')}" alt="جلد ${escapeHTML(s.title)}" loading="lazy"><div class="card-body"><span class="tag">اثر منتشرشده</span><h3>${escapeHTML(s.title)}</h3><p>${escapeHTML(s.description||'')}</p><div class="song-meta">${meta.map(x=>`<span>${escapeHTML(x)}</span>`).join('')}</div>${s.credits?`<p class="song-credits">عوامل تولید: ${escapeHTML(s.credits)}</p>`:''}<div class="song-actions"><button class="small-btn" data-play="${i}" ${hasAudio?'':'disabled'}>${hasAudio?'▶ شنیدن':'فایل صوتی ثبت نشده'}</button><button class="small-btn download-btn" data-download="${i}" ${hasAudio?'':'disabled'}>↓ دانلود آهنگ</button></div>${s.lyrics?`<details class="song-details"><summary>مشاهده متن کامل ترانه</summary><div class="song-lyrics">${escapeHTML(s.lyrics)}</div></details>`:''}</div></article>`;
+  return `<article class="card"><img class="card-media" src="${escapeHTML(storageUrl('covers',s.cover_path)||'https://mahdi-sardabi-music.netlify.app/997796278_1796820183981463.jpeg')}" alt="جلد ${escapeHTML(s.title)}" loading="lazy"><div class="card-body"><span class="tag">اثر منتشرشده</span><h3>${escapeHTML(s.title)}</h3><p>${escapeHTML(s.description||'')}</p><div class="song-meta">${meta.map(x=>`<span>${escapeHTML(x)}</span>`).join('')}</div>${s.credits?`<p class="song-credits">عوامل تولید: ${escapeHTML(s.credits)}</p>`:''}<div class="song-actions"><button class="small-btn" data-play="${i}" ${hasAudio?'':'disabled'}>${hasAudio?'▶ شنیدن':'فایل صوتی ثبت نشده'}</button><button class="small-btn download-btn" data-download="${i}" ${hasAudio?'':'disabled'}>↓ دانلود آهنگ</button></div>${s.lyrics?`<details class="song-details"><summary>مشاهده متن کامل ترانه</summary><div class="song-lyrics">${escapeHTML(s.lyrics)}</div></details>`:''}</div></article>`;
  }).join('');
  $('#songGrid').querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>setPlayer(songs[Number(b.dataset.play)],Number(b.dataset.play))));
  $('#songGrid').querySelectorAll('[data-download]').forEach(b=>b.addEventListener('click',()=>downloadSong(songs[Number(b.dataset.download)])));
