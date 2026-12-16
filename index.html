@@ -49,7 +49,7 @@
 .about-section{padding-top:58px}.about-art-wrap{position:relative;width:100%;overflow:hidden;border-radius:4px;background:#292a2b;box-shadow:0 24px 60px rgba(0,0,0,.34)}.about-board{display:block;width:100%;height:auto;object-fit:contain}.about-portrait{position:absolute;top:5%;right:5%;width:23%;height:88%;object-fit:cover;object-position:center 24%;border:0;border-radius:0;box-shadow:0 18px 35px rgba(0,0,0,.45),18px 12px 30px rgba(0,0,0,.22);filter:drop-shadow(0 5px 12px rgba(0,0,0,.25))}.about-section .profile-copy{max-width:760px;margin:34px auto 0;text-align:center}.about-section .profile-copy p{margin-inline:auto}.portrait-frame{display:none}
 @media(max-width:640px){.about-section{padding-top:42px}.about-art-wrap{border-radius:3px}.about-portrait{top:5%;right:4%;width:25%;height:88%;object-position:center 24%;box-shadow:0 10px 20px rgba(0,0,0,.4)}}
 .song-meta{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0;color:var(--muted);font-size:.8rem}.song-meta span{border:1px solid var(--line);border-radius:999px;padding:3px 9px}.song-credits{margin-top:12px!important;color:var(--gold2)!important}.song-details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.song-details summary{cursor:pointer;color:var(--gold2);font-size:.9rem}.song-lyrics{white-space:pre-wrap;line-height:2.15;color:var(--cream);margin:12px 0 4px;font-size:.93rem}.song-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.song-actions .small-btn{flex:1;min-width:112px}.download-btn{background:var(--gold);color:#17130d;border-color:var(--gold);font-weight:700}.social-section{background:linear-gradient(180deg,rgba(201,166,107,.055),transparent)}.social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.social-card{display:flex;align-items:center;justify-content:center;gap:12px;min-height:76px;padding:16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#211f1b,#171716);color:var(--cream);transition:.2s}.social-card:hover{transform:translateY(-3px);border-color:var(--gold);background:#29241b}.social-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(201,166,107,.14);color:var(--gold2);font-weight:800;font-family:Arial,sans-serif;font-size:1.1rem}.social-card.whatsapp .social-mark{background:#173b2c;color:#9be0b4}.social-card.instagram .social-mark{background:#3c263b;color:#f0b6df}.social-card.facebook .social-mark{background:#1e3152;color:#b9d2ff}.social-card.x .social-mark{background:#303030;color:#fff}@media(max-width:640px){.social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.song-actions .small-btn{min-width:0}.song-meta{gap:5px}}
-/* Persian boteh-jegheh wallpaper: background layer begins at the Music/Works section. */
+/* Persian boteh-jegheh wallpaper: visibly patterned, from Music/Works to footer. */
 .stage-world{
   position:relative;
   isolation:isolate;
@@ -62,19 +62,18 @@
   inset:0;
   z-index:0;
   pointer-events:none;
-  opacity:.88;
-  filter:brightness(.96) saturate(.82);
+  opacity:.64;
   background-image:
-    linear-gradient(180deg,rgba(8,7,6,.04),rgba(8,7,6,.08)),
-    url("/paisley-wallpaper.svg?v=3");
-  background-size:100% 100%,560px 720px;
+    linear-gradient(180deg,rgba(12,9,7,.10),rgba(12,9,7,.16)),
+    url("/paisley-wallpaper.svg?v=4");
+  background-size:100% 100%,420px 560px;
   background-position:center top,center top;
   background-repeat:no-repeat,repeat;
 }
 .stage-world>main,.stage-world>footer{position:relative;z-index:1;}
 .stage-world>main>.section{background:transparent!important;}
 .stage-world .social-section{background:transparent!important;}
-.stage-world footer{background:rgba(8,7,6,.28);}
+.stage-world footer{background:rgba(8,7,6,.24);}
 </style>
 <script type="application/ld+json">
 {
