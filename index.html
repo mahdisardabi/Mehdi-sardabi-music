@@ -218,6 +218,34 @@ body{
   background-color:transparent!important;
   background-image:none!important;
 }
+
+
+/* Preview correction: preserve the complete original copper Paisley artwork.
+   Only improve text contrast; do not alter panels, borders, spacing or layout. */
+body{color:#f5eee3}
+h1,h2,h3,.brand,.footer-brand,.section-head h2,.profile-copy h1,.profile-copy h2{
+  color:#fff1d8;
+  text-shadow:0 1px 4px rgba(0,0,0,.82);
+}
+p,.muted,.section-head p,.card p,.gallery-item p,.comment p,footer,
+.profile-copy p,.player-sub,.song-lyrics,.empty{
+  color:#f0e3d1;
+  text-shadow:0 1px 4px rgba(0,0,0,.88);
+}
+.eyebrow,.tag,.song-credits,.song-details summary,.footer-social{
+  color:#ffe2b5!important;
+  text-shadow:0 1px 4px rgba(0,0,0,.9);
+}
+.stage-world .section-head h2,
+.stage-world .card h3{
+  color:#fff1d8;
+}
+.stage-world .section-head p,
+.stage-world .card p,
+.stage-world .gallery-item p,
+.stage-world .empty{
+  color:#f0e3d1;
+}
 </style>
 <script type="application/ld+json">
 {
@@ -363,30 +391,3 @@ $('#menuToggle').addEventListener('click',()=>{const nav=$('#mainNav');const ope
 </script>
 </body>
 </html>
-
-/* Preview correction: preserve the complete original copper Paisley artwork.
-   Only improve text contrast; do not alter panels, borders, spacing or layout. */
-body{color:#f5eee3}
-h1,h2,h3,.brand,.footer-brand,.section-head h2,.profile-copy h1,.profile-copy h2{
-  color:#fff1d8;
-  text-shadow:0 1px 4px rgba(0,0,0,.82);
-}
-p,.muted,.section-head p,.card p,.gallery-item p,.comment p,footer,
-.profile-copy p,.player-sub,.song-lyrics,.empty{
-  color:#f0e3d1;
-  text-shadow:0 1px 4px rgba(0,0,0,.88);
-}
-.eyebrow,.tag,.song-credits,.song-details summary,.footer-social{
-  color:#ffe2b5!important;
-  text-shadow:0 1px 4px rgba(0,0,0,.9);
-}
-.stage-world .section-head h2,
-.stage-world .card h3{
-  color:#fff1d8;
-}
-.stage-world .section-head p,
-.stage-world .card p,
-.stage-world .gallery-item p,
-.stage-world .empty{
-  color:#f0e3d1;
-}
