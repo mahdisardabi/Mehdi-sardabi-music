@@ -214,9 +214,86 @@ body{
   background-size:100% auto;
   background-attachment:fixed;
 }
-.hero,.about-section,.stage-world{
-  background-color:transparent!important;
-  background-image:none!important;
+
+
+/* Preview correction: consistent, unboxed typography over the original artwork. */
+body{color:#f5eee3}
+h1,h2,h3,.brand,.footer-brand,.section-head h2,.profile-copy h1,.profile-copy h2{
+  color:#fff1d8;
+  text-shadow:0 1px 4px rgba(0,0,0,.94);
+}
+p,.muted,.section-head p,.card p,.gallery-item p,.comment p,footer,
+.profile-copy p,.player-sub,.song-lyrics,.empty{
+  color:#f0e3d1;
+  text-shadow:0 1px 4px rgba(0,0,0,.96);
+}
+.eyebrow,.tag,.song-credits,.song-details summary,.footer-social{
+  color:#ffe2b5!important;
+  text-shadow:0 1px 4px rgba(0,0,0,.96);
+}
+
+/* Headings and descriptions sit together in the clear black reading area,
+   never in a panel and never on top of the copper motifs. */
+.stage-world .section-head{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-start;
+  width:min(62%,520px);
+  margin:0 0 28px auto;
+  padding:12px 0;
+  text-align:right;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.stage-world .section-head>div{width:100%}
+.stage-world .section-head h2{
+  color:#fff1d8;
+  margin:3px 0 0;
+  line-height:1.65;
+}
+.stage-world .section-head p{
+  width:100%;
+  max-width:none;
+  margin:7px 0 0;
+  color:#f0e3d1;
+  line-height:2;
+}
+.stage-world .section-head .eyebrow{color:#ffe2b5!important}
+.stage-world .empty{
+  width:min(62%,520px);
+  margin:0 0 26px auto;
+  padding:12px 0;
+  text-align:right;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  color:#f0e3d1;
+}
+.stage-world .card,
+.stage-world .social-card,
+.stage-world .gallery-item{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+.stage-world .card-body{background:transparent!important}
+.stage-world .card h3,.stage-world .gallery-item p{color:#fff1d8}
+.stage-world .card p{color:#f0e3d1}
+@media(max-width:640px){
+  .stage-world .section-head,
+  .stage-world .empty{
+    width:62%;
+    margin-right:auto;
+    margin-left:0;
+    padding:10px 0;
+  }
+  .stage-world .section-head h2{font-size:clamp(1.45rem,6vw,2rem)}
+  .stage-world .section-head p{font-size:.92rem;line-height:1.95}
 }
 </style>
 <script type="application/ld+json">
