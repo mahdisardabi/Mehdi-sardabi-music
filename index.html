@@ -242,6 +242,28 @@ p,.muted,.section-head p,.card p,.gallery-item p,.comment p,footer,
 .stage-world .empty{
   color:#f0e3d1;
 }
+
+/* Preview-only: remove separate panels around text and links.
+   Keep the Paisley page artwork, images, content order and controls intact. */
+.stage-world .section-head,
+.stage-world .empty,
+.stage-world .card,
+.stage-world .social-card,
+.stage-world .gallery-item {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.stage-world .section-head {
+  padding: 20px 24px;
+}
+.stage-world .card-body {
+  background: transparent !important;
+}
+@media(max-width:640px) {
+  .stage-world .section-head { padding: 16px 14px; }
+}
 </style>
 <script type="application/ld+json">
 {
