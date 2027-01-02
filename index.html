@@ -295,6 +295,49 @@ p,.muted,.section-head p,.card p,.gallery-item p,.comment p,footer,
   .stage-world .section-head h2{font-size:clamp(1.45rem,6vw,2rem)}
   .stage-world .section-head p{font-size:.92rem;line-height:1.95}
 }
+
+/* Minimal text-only treatment: remove decorative text containers, preserve artwork and functionality. */
+:root{--cream:#d8ad86;--muted:#bd9878;--gold:#c88a55;--gold2:#e2b77f}
+h1,h2,h3,.brand,.footer-brand,.eyebrow,.tag,.song-credits,.section-head h2{color:#dfb47d}
+p,.profile-copy p,.section-head p,.card p,.contact-aside p,.comment p,.gallery-item p{color:#c9a17e}
+.card,.contact-aside,.form-panel,.comment,.empty{
+ background:transparent!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+}
+.card{overflow:visible}
+.card-body{padding:14px 0}
+.social-card{
+ background:transparent!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ color:#dfb47d;
+ padding:10px 4px;
+}
+.social-card:hover{background:transparent!important;border-color:transparent!important;transform:none;color:#f0c995}
+.comment{padding:12px 0;border-bottom:1px solid rgba(201,166,107,.12)!important}
+.empty{padding:16px 0;text-align:center}
+.song-meta span{border:0;padding:0;color:#c9a17e}
+.song-details{border-top:0}
+
+
+/* Text links and text buttons sit directly on the dark background. */
+.btn,.btn.primary,.small-btn,.download-btn,.icon-btn,.menu-toggle,.social-top a{
+ background:transparent!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ color:#dfb47d!important;
+ padding-inline:4px;
+}
+.btn:hover,.small-btn:hover,.download-btn:hover,.icon-btn:hover,.menu-toggle:hover,.social-top a:hover{
+ background:transparent!important;
+ color:#f0c995!important;
+ border-color:transparent!important;
+}
+
 </style>
 <script type="application/ld+json">
 {
